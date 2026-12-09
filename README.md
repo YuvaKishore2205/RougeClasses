@@ -1,0 +1,98 @@
+
+# RougeClasses Intelligence
+
+An explainable Student Performance Intelligence Engine
+for synthetic JEE and NEET coaching assessment data.
+
+## Project Objective
+
+Transform question-level assessment responses into
+transparent academic insights for students and teachers.
+
+## Planned Features
+
+- Dataset validation and preprocessing
+- Student performance analytics
+- Subject, chapter and topic analysis
+- Time-confidence classification
+- Explainable Error DNA analysis
+- Student readiness assessment
+- Personalized study recommendations
+- Teacher and batch intelligence
+- Interactive analytical dashboards
+
+## Technology Stack
+
+- Python 3.12
+- Pandas
+- NumPy
+- SciPy
+- Streamlit
+- Plotly
+- Pytest
+
+## Design System
+
+- Graphite: #252B32
+- Deep Teal: #23645D
+- Warm White: #F7F7F2
+- Sage Green: #548568
+- Ochre: #BD8B36
+- Muted Red: #B54C4C
+- Typography: IBM Plex Sans
+- Numerical Typography: IBM Plex Mono
+
+## Installation
+
+Create a virtual environment:
+
+    py -3.12 -m venv .venv
+
+Activate the environment on Windows:
+
+    .\.venv\Scripts\Activate.ps1
+
+Install dependencies:
+
+    python -m pip install -r requirements.txt
+
+## Dataset Setup
+
+Place the supplied CSV files inside data/raw/:
+
+- students.csv
+- tests.csv
+- questions.csv
+- attempts.csv
+
+The original assessment dataset is excluded from
+version control.
+
+## Run the Application
+
+    python -m streamlit run app.py
+
+## Current Development Status
+
+Phase 1: Environment setup and application smoke test.
+
+The core analytical and diagnostic functionality
+is not implemented yet.
+
+## Data Disclaimer
+
+This project uses synthetic assessment data.
+It does not represent an official JEE or NEET
+examination format.
+
+Diagnostic classifications will be presented as
+evidence-backed hypotheses rather than confirmed
+student misconceptions.
+
+## Development Assistance
+
+AI-assisted guidance is used for learning, planning,
+implementation support and debugging.
+
+The final documentation will record the actual tools,
+libraries, methods and assistance used.

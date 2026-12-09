@@ -1,0 +1,188 @@
+Problem 1: All question IDs are identical
+All 360 rows in questions.csv use the same question identifier:
+
+Problem 2: Attempt IDs are not unique
+There are only 250 distinct attempt_id values for 22,500 attempt rows.
+
+However, the combination of the following two fields is unique:
+- test_id
+- question_order
+
+Problem 3: Question identity cannot be reliably reconstructed
+I also checked whether the following combination could identify a question:
+
+exam_track + subject + chapter + topic + difficulty + correct_option + max_marks
+Proposed resolution
+We will preserve all raw data without modification and perform analytics using the metadata already available in attempts.csv.
+
+
+This is an AI/ML internship assignment, but that does not mean we should force a machine learning model into the solution.
+
+The dataset does not contain human-verified Error DNA labels, real examination outcomes or verified learning-gap diagnoses.
+
+Training a supervised classifier such as Random Forest or XGBoost on invented diagnostic labels would create misleading results.
+Approach	Decision	Reason
+Descriptive statistics	Use	Calculates measurable performance
+Rule-based intelligence	Use	Transparent diagnostic hypotheses
+Feature engineering	Use	Converts raw attempts into useful signals
+Statistical uncertainty	Use	Handles small sample sizes
+Recommendation ranking	Use	Prioritizes learning interventions
+Supervised classification	Avoid initially	No verified diagnostic labels
+Regression	Avoid initially	No validated prediction target
+Clustering	Optional	Exploratory behavioral grouping
+Deep learning	Avoid	Unnecessary complexity
+LLM integration	Optional	Only useful for presenting existing insights
+
+Our primary solution will be a hybrid statistical and explainable rule-based intelligence engine.
+Module 1 — Performance Analytics Engine
+Input: Validated attempt records.
+
+Processing: Aggregate records by student, test, subject, chapter and topic.
+
+Output: Scores, accuracy, attempt rates, weak areas and trends.
+
+The primary formulas will be:
+
+Score
+\[
+S=4C-W
+\]
+
+Where \(C\) is correct responses and \(W\) is incorrect responses.
+
+Accuracy
+\[
+Accuracy=\frac{C}{C+W}\times100
+\]
+
+Attempt rate
+\[
+AttemptRate=\frac{C+W}{N}\times100
+\]
+
+Miss rate
+\[
+MissRate=\frac{W+Skipped}{N}\times100
+\]
+
+Where \(N\) is the total number of questions presented.
+
+Accuracy and miss rate are different metrics. A student can have high attempted accuracy but still miss many questions by skipping them.
+
+
+Module 2 — Time-Confidence Quadrant Engine
+We will create a feature called the time ratio.
+\[
+TimeRatio=\frac{ActualTime}{ExpectedTime}
+\]
+
+Our initial proposed threshold is:
+- Fast: time ratio ≤ 1.
+- Slow: time ratio > 1.
+- Skipped: classified separately.
+- Missing or invalid time: timing classification unavailable.
+
+
+Module 3 — Error DNA Intelligence Engine
+This is the central intelligence component of our project.
+
+Error DNA attempts to identify recurring patterns behind student mistakes. We must distinguish observable behavior from possible explanations.
+
+
+Module 4 — Exam Readiness Engine
+The assignment requires a readiness indicator but does not provide validated examination outcomes.
+
+We will create an explainable 0–100 prototype readiness index.
+
+A preliminary formula is:
+\[
+R=0.45S+0.30A+0.15C+0.10T
+\]
+
+Module 5 — Recommendation Engine
+This module will convert analytical results into practical actions.
+
+Rather than providing generic advice such as "study harder," the engine will prioritize chapters using observed miss rates, frequency of mistakes, recent performance, recurring weaknesses and evidence strength.
+
+
+Module 6 — Next-48-hours Study Planner
+The study plan will be generated from the top three improvement priorities.
+Illustrative personalized study scheduleDay 1 — Strengthen understanding
+
+Concept revision
+Priority chapter 1 · 45 minutes
+
+
+Foundational practice
+15 targeted questions · 45 minutes
+
+
+Error review
+Review incorrect responses · 30 minutes
+
+
+Day 2 — Apply and reassess
+
+Targeted revision
+Priority chapters 2 and 3 · 45 minutes
+
+
+Timed practice
+Difficulty-adjusted practice · 45 minutes
+
+
+Reassessment
+Review accuracy and timing · 30 minutes
+
+
+Phase-wise implementation plan
+1. Phase 0 — Assignment analysis and planning
+   
+   Inspect files, identify requirements, discover data defects and design the architecture.
+   Analysis completed
+2. Phase 1 — Development environment setup
+   
+   Day 1: Python, VS Code, Git, virtual environment, dependencies, initial project structure and first commit.
+3. Phase 2 — Data loading, validation and EDA
+   
+   Day 1: Build reusable loaders, investigate identifier defects, validate schemas and generate EDA outputs.
+4. Phase 3 — Preprocessing and feature engineering
+   
+   Days 1–2: Safe data integration, composite identifiers, expected-time mapping and analytical features.
+5. Phase 4 — Performance and time-confidence engines
+   
+   Day 2: Test metrics, subject analysis, chapter analysis, trends and four timing quadrants.
+6. Phase 5 — Error DNA intelligence engine
+   
+   Day 3: Diagnostic rules, historical evidence, uncertainty and insufficient-evidence handling.
+7. Phase 6 — Readiness and recommendation engine
+   
+   Day 3: Readiness indicator, priority ranking and personalized 48-hour study plan.
+8. Phase 7 — Student and teacher dashboards
+   
+   Day 4: Streamlit interface, batch analytics, heatmaps, filters and report exports.
+9. Phase 8 — Integration and testing
+   
+   Days 4–5: Unit tests, edge cases, end-to-end verification and bug fixing.
+10. Phase 9 — Documentation and sample outputs
+    
+    Day 5: README, technical methodology, limitations, sample reports and screenshots.
+11. Phase 10 — GitHub and final submission
+    
+    Day 5: Repository audit, reviewer access, demonstration video and submission email.
+12. Phase 11 — Resume and interview preparation
+    
+    After the core project is verified: resume content, comprehensive revision guide and technical interview questions.
+
+
+
+Definition of a successfully completed project
+The project will be considered complete only when a reviewer can clone the repository, supply the dataset, install the dependencies and start the application using documented commands.
+
+The reviewer must be able to select a JEE or NEET student, view correctly calculated performance metrics, understand the supporting evidence behind Error DNA hypotheses, inspect time-confidence quadrants, see personalized recommendations and obtain a practical 48-hour study plan.
+
+The teacher must be able to compare students within the same exam track, inspect chapter-level performance, identify potential reteaching priorities and understand why particular students have been flagged for attention.
+
+Every reported number must be traceable to actual input data or an explicitly documented heuristic. Automated tests must verify important calculations and edge cases, and unresolved dataset limitations must remain visible rather than being silently hidden.
+
+Finally, you should be able to explain the entire pipeline and independently modify a diagnostic threshold, performance formula or application component during the interview.

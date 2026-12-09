@@ -1,0 +1,129 @@
+
+/* ==========================================
+   RougeClasses — Academic Design System
+   ========================================== */
+
+:root {
+    --graphite: #252B32;
+    --deep-teal: #23645D;
+    --warm-white: #F7F7F2;
+    --sage-green: #548568;
+    --ochre: #BD8B36;
+    --muted-red: #B54C4C;
+
+    --surface: #FFFFFF;
+    --border: #DFE3DE;
+    --text-secondary: #626B73;
+
+    --font-primary: "IBM Plex Sans", Arial, sans-serif;
+    --font-numeric: "IBM Plex Mono", monospace;
+
+    --radius-sm: 4px;
+    --radius-md: 6px;
+}
+
+/* Application workspace */
+
+.stApp {
+    background-color: var(--warm-white);
+    color: var(--graphite);
+}
+
+.stApp,
+.stMarkdown,
+.stButton,
+.stTextInput,
+.stSelectbox {
+    font-family: var(--font-primary);
+}
+
+/* Main content */
+
+.block-container {
+    max-width: 1440px;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* Navigation */
+
+[data-testid="stSidebar"] {
+    background-color: var(--graphite);
+}
+
+[data-testid="stSidebar"] .stMarkdown,
+[data-testid="stSidebar"] label {
+    color: var(--warm-white);
+}
+
+/* Typography */
+
+h1, h2, h3, h4 {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* Numerical metrics */
+
+[data-testid="stMetricValue"] {
+    font-family: var(--font-numeric);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-testid="stMetric"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+/* Buttons */
+
+.stButton button,
+.stDownloadButton button {
+    border-radius: var(--radius-sm);
+    font-family: var(--font-primary);
+    font-weight: 500;
+}
+
+.stButton button[kind="primary"] {
+    background-color: var(--deep-teal);
+    color: #FFFFFF;
+    border: 1px solid var(--deep-teal);
+}
+
+/* Analytical cards */
+
+.analytics-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+/* Semantic indicators */
+
+.status-improving {
+    color: var(--sage-green);
+}
+
+.status-attention {
+    color: var(--ochre);
+}
+
+.status-learning-gap {
+    color: var(--muted-red);
+}
+
+.numeric {
+    font-family: var(--font-numeric);
+    font-variant-numeric: tabular-nums;
+}
+
+.secondary-text {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
