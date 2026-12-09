@@ -683,10 +683,15 @@ def validate_dataset(
 # COMPLETE DATASET VALIDATION
 # ==================================================
 
+
 def validate_all_datasets(
     datasets: DatasetBundle,
 ) -> ValidationReport:
-    """Validate every dataset in the supplied bundle."""
+    """Execute schema and semantic validation."""
+
+    from src.data.semantic_validator import (
+        validate_semantics,
+    )
 
     report = ValidationReport()
 
@@ -701,4 +706,41 @@ def validate_all_datasets(
             report=report,
         )
 
-    return report
+    # Stop semantic processing when unresolved schema
+    # errors make calculations unreliable.
+
+    allowed_schema_errors = {
+        ("questions", "duplicate_primary_key"),
+        ("attempts", "duplicate_primary_key"),
+    }
+
+    blocking_schema_errors = [
+        issue
+        for issue in report.issues
+        if issue.severity in (
+            Severity.ERROR,
+            Severity.CRITICAL,
+        )
+        and (
+            issue.dataset,
+            issue.check_name,
+        ) not in allowed_schema_errors
+    ]
+
+    if blocking_schema_errors:
+        add_issue(
+            report,
+            "all",
+            "semantic_checks_skipped",
+            Severity.INFO,
+            "Semantic validation skipped due to "
+            "unresolved schema violations.",
+        )
+
+        return report
+
+    return validate_semantics(
+        datasets,
+        report,
+    )
+

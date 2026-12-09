@@ -99,9 +99,20 @@ def print_report(
     print("=" * 70)
 
     print(
-        "Scope: schema-level validation only. "
-        "Relationship and scoring checks are pending."
+        f"ANALYTICS STATUS: "
+        f"{report.analytics_status}"
     )
+
+    print(
+        "Scope: schema, relationship, response, "
+        "scoring and timing validation."
+    )
+
+    if report.can_proceed and report.has_errors:
+        print(
+            "Analytics may proceed with documented "
+            "identifier limitations."
+        )
 
 
 def main() -> int:
@@ -125,7 +136,7 @@ def main() -> int:
 
     print_report(report)
 
-    if report.has_critical:
+    if not report.can_proceed:
         return 2
 
     if report.has_errors:

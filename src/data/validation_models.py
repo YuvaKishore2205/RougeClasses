@@ -56,6 +56,7 @@ class ValidationReport:
     )
 
     checks_executed: int = 0
+    semantic_validation_completed: bool = False
 
     def add_issue(
         self,
@@ -119,6 +120,58 @@ class ValidationReport:
 
         return "PASSED"
 
+
+    @property
+    def analytics_blockers(self) -> list[ValidationIssue]:
+        """Return issues that block supported analytics."""
+
+        tolerated_issues = {
+            ("questions", "duplicate_primary_key"),
+            ("attempts", "duplicate_primary_key"),
+            ("questions", "unsafe_question_join"),
+        }
+
+        return [
+            issue
+            for issue in self.issues
+            if issue.severity in (
+                Severity.CRITICAL,
+                Severity.ERROR,
+            )
+            and (
+                issue.dataset,
+                issue.check_name,
+            ) not in tolerated_issues
+        ]
+
+    @property
+    def can_proceed(self) -> bool:
+        """Determine whether limited analytics may proceed."""
+
+        incomplete_validation = any(
+            issue.check_name == "semantic_checks_skipped"
+            for issue in self.issues
+        )
+
+        return (
+            self.semantic_validation_completed
+            and not incomplete_validation
+            and not self.analytics_blockers
+        )
+
+    @property
+    def analytics_status(self) -> str:
+        """Return analytical eligibility status."""
+
+        if not self.can_proceed:
+            return "BLOCKED"
+
+        if self.has_errors:
+            return "PROCEED_WITH_LIMITATIONS"
+
+        return "READY"
+
+
     def summary(self) -> dict:
         """Return aggregated validation information."""
 
@@ -138,7 +191,13 @@ class ValidationReport:
             "info": self.count_by_severity(
                 Severity.INFO
             ),
-        }
+            "analytics_status": self.analytics_status,
+            "can_proceed": self.can_proceed,
+            "semantic_validation_completed": (
+                self.semantic_validation_completed
+            ),
+            "analytics_blockers": len(self.analytics_blockers),
+                    }
 
     def to_dict(self) -> dict:
         """Convert the complete report into a dictionary."""
@@ -151,4 +210,10 @@ class ValidationReport:
                 issue.to_dict()
                 for issue in self.issues
             ],
+            "analytics_status": self.analytics_status,
+            "can_proceed": self.can_proceed,
+            "semantic_validation_completed": (
+                self.semantic_validation_completed
+            ),
+            "analytics_blockers": len(self.analytics_blockers),
         }
