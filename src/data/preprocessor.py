@@ -1,0 +1,495 @@
+
+"""Assessment data preprocessing pipeline."""
+
+import logging
+from time import perf_counter
+
+import pandas as pd
+
+from src.config import (
+    BASELINE_LEVELS,
+    DIFFICULTY_LEVELS,
+    EXAM_TRACKS,
+    RESPONSE_STATUSES,
+)
+from src.data.loader import DatasetBundle
+from src.data.normalization import (
+    normalize_boolean,
+    normalize_category,
+    normalize_date,
+    normalize_identifier,
+    normalize_integer,
+    normalize_numeric,
+    normalize_option,
+    normalize_string,
+)
+from src.data.preprocessing_contracts import (
+    validate_raw_attempt_contract,
+    validate_record_preservation,
+)
+from src.data.preprocessing_models import (
+    DataEligibilityError,
+    PreprocessingError,
+    PreprocessingStage,
+)
+from src.data.validator import validate_all_datasets
+
+
+logger = logging.getLogger(__name__)
+
+
+SUBJECTS = (
+    "Physics",
+    "Chemistry",
+    "Mathematics",
+    "Biology",
+)
+
+
+def normalize_students(
+    dataframe: pd.DataFrame,
+) -> pd.DataFrame:
+    """Normalize student metadata."""
+
+    result = dataframe.copy(deep=True)
+
+    for column in [
+        "student_id",
+        "batch_id",
+    ]:
+
+        result[column] = normalize_identifier(
+            result[column]
+        )
+
+    for column in [
+        "student_name",
+        "enrollment_month",
+    ]:
+
+        result[column] = normalize_string(
+            result[column]
+        )
+
+    result["exam_track"] = normalize_category(
+        result["exam_track"],
+        EXAM_TRACKS,
+    )
+
+    result["baseline_level"] = normalize_category(
+        result["baseline_level"],
+        BASELINE_LEVELS,
+    )
+
+    return result
+
+
+def normalize_tests(
+    dataframe: pd.DataFrame,
+) -> pd.DataFrame:
+    """Normalize assessment session metadata."""
+
+    result = dataframe.copy(deep=True)
+
+    for column in [
+        "test_id",
+        "student_id",
+    ]:
+
+        result[column] = normalize_identifier(
+            result[column]
+        )
+
+    result["exam_track"] = normalize_category(
+        result["exam_track"],
+        EXAM_TRACKS,
+    )
+
+    result["test_date"] = normalize_date(
+        result["test_date"]
+    )
+
+    for column in [
+        "test_number",
+        "questions_in_test",
+    ]:
+
+        result[column] = normalize_integer(
+            result[column]
+        )
+
+    for column in [
+        "test_type",
+        "note",
+    ]:
+
+        result[column] = normalize_string(
+            result[column]
+        )
+
+    return result
+
+
+def normalize_questions(
+    dataframe: pd.DataFrame,
+) -> pd.DataFrame:
+    """Normalize question metadata."""
+
+    result = dataframe.copy(deep=True)
+
+    result["question_id"] = normalize_identifier(
+        result["question_id"]
+    )
+
+    result["exam_track"] = normalize_category(
+        result["exam_track"],
+        EXAM_TRACKS,
+    )
+
+    result["subject"] = normalize_category(
+        result["subject"],
+        SUBJECTS,
+    )
+
+    result["difficulty"] = normalize_category(
+        result["difficulty"],
+        DIFFICULTY_LEVELS,
+    )
+
+    for column in [
+        "chapter",
+        "topic",
+        "question_text",
+        "options",
+    ]:
+
+        result[column] = normalize_string(
+            result[column]
+        )
+
+    for column in [
+        "max_marks",
+        "negative_marks",
+        "expected_time_seconds",
+    ]:
+
+        result[column] = normalize_numeric(
+            result[column]
+        )
+
+    result["correct_option"] = normalize_option(
+        result["correct_option"]
+    )
+
+    return result
+
+
+def normalize_attempts(
+    dataframe: pd.DataFrame,
+) -> pd.DataFrame:
+    """Normalize question-level assessment attempts."""
+
+    validate_raw_attempt_contract(dataframe)
+
+    result = dataframe.copy(deep=True)
+
+    identifier_columns = [
+        "attempt_id",
+        "test_id",
+        "student_id",
+        "question_id",
+    ]
+
+    for column in identifier_columns:
+
+        result[column] = normalize_identifier(
+            result[column]
+        )
+
+    result["exam_track"] = normalize_category(
+        result["exam_track"],
+        EXAM_TRACKS,
+    )
+
+    result["subject"] = normalize_category(
+        result["subject"],
+        SUBJECTS,
+    )
+
+    result["difficulty"] = normalize_category(
+        result["difficulty"],
+        DIFFICULTY_LEVELS,
+    )
+
+    result["response_status"] = normalize_category(
+        result["response_status"],
+        RESPONSE_STATUSES,
+    )
+
+    for column in [
+        "chapter",
+        "topic",
+    ]:
+
+        result[column] = normalize_string(
+            result[column]
+        )
+
+    result["test_date"] = normalize_date(
+        result["test_date"]
+    )
+
+    result["question_order"] = normalize_integer(
+        result["question_order"]
+    )
+
+    for column in [
+        "is_correct",
+        "is_skipped",
+    ]:
+
+        result[column] = normalize_boolean(
+            result[column]
+        )
+
+    for column in [
+        "time_taken_seconds",
+        "max_marks",
+        "marks_awarded",
+    ]:
+
+        result[column] = normalize_numeric(
+            result[column]
+        )
+
+    result["correct_option"] = normalize_option(
+        result["correct_option"]
+    )
+
+    result["selected_option"] = normalize_option(
+        result["selected_option"],
+        nullable=True,
+    )
+
+    missing_options = (
+        result["selected_option"].isna()
+    )
+
+    skipped = (
+        result["response_status"]
+        .eq("skipped")
+    )
+
+    if not missing_options.eq(skipped).all():
+
+        raise PreprocessingError(
+            "Missing selected options must correspond "
+            "exactly to skipped responses."
+        )
+
+    expected_correct = (
+        result["response_status"]
+        .eq("correct")
+    )
+
+    if not result["is_correct"].eq(
+        expected_correct
+    ).all():
+
+        raise PreprocessingError(
+            "Correctness flags are inconsistent."
+        )
+
+    if not result["is_skipped"].eq(
+        skipped
+    ).all():
+
+        raise PreprocessingError(
+            "Skipped flags are inconsistent."
+        )
+
+    validate_record_preservation(
+        dataframe,
+        result,
+    )
+
+    return result
+
+
+def verify_normalization_integrity(
+    original: DatasetBundle,
+    normalized: DatasetBundle,
+) -> None:
+    """Ensure normalization preserves source records."""
+
+    identifiers = {
+        "students": ["student_id", "batch_id"],
+        "tests": ["test_id", "student_id"],
+        "questions": ["question_id"],
+        "attempts": [
+            "attempt_id",
+            "test_id",
+            "student_id",
+            "question_id",
+        ],
+    }
+
+    for name, before in original.as_dict().items():
+
+        after = normalized.get(name)
+
+        if before.shape != after.shape:
+
+            raise PreprocessingError(
+                f"{name}: dataset shape changed."
+            )
+
+        if list(before.columns) != list(after.columns):
+
+            raise PreprocessingError(
+                f"{name}: column structure changed."
+            )
+
+        for column in identifiers[name]:
+
+            original_values = (
+                before[column]
+                .astype("string")
+                .reset_index(drop=True)
+            )
+
+            normalized_values = (
+                after[column]
+                .astype("string")
+                .reset_index(drop=True)
+            )
+
+            if not original_values.equals(
+                normalized_values
+            ):
+
+                raise PreprocessingError(
+                    f"{name}.{column}: "
+                    "original identifiers changed."
+                )
+
+    validate_record_preservation(
+        original.attempts,
+        normalized.attempts,
+    )
+
+    original_marks = pd.to_numeric(
+        original.attempts["marks_awarded"],
+        errors="raise",
+    ).astype("Float64")
+
+    normalized_marks = (
+        normalized.attempts["marks_awarded"]
+    )
+
+    if not original_marks.equals(
+        normalized_marks
+    ):
+
+        raise PreprocessingError(
+            "Awarded marks changed during normalization."
+        )
+
+
+def normalize_datasets(
+    datasets: DatasetBundle,
+) -> tuple[
+    DatasetBundle,
+    list[PreprocessingStage],
+]:
+    """Validate and normalize all assessment datasets."""
+
+    logger.info(
+        "Starting assessment data normalization"
+    )
+
+    validation_report = validate_all_datasets(
+        datasets
+    )
+
+    if not validation_report.can_proceed:
+
+        blockers = [
+            issue.check_name
+            for issue in validation_report.analytics_blockers
+        ]
+
+        raise DataEligibilityError(
+            "Source data is not eligible for preprocessing. "
+            f"Status: {validation_report.analytics_status}. "
+            f"Blockers: {blockers}"
+        )
+
+    normalizers = {
+        "students": normalize_students,
+        "tests": normalize_tests,
+        "questions": normalize_questions,
+        "attempts": normalize_attempts,
+    }
+
+    normalized_frames = {}
+
+    stages = []
+
+    for name, dataframe in datasets.as_dict().items():
+
+        start = perf_counter()
+
+        normalized = normalizers[name](
+            dataframe
+        )
+
+        duration = perf_counter() - start
+
+        normalized_frames[name] = normalized
+
+        stages.append(
+            PreprocessingStage(
+                name=f"normalize_{name}",
+                input_rows=len(dataframe),
+                output_rows=len(normalized),
+                input_columns=len(dataframe.columns),
+                output_columns=len(normalized.columns),
+                duration_seconds=round(duration, 6),
+            )
+        )
+
+        logger.info(
+            "Normalized %s: %d rows, %d columns",
+            name,
+            len(normalized),
+            len(normalized.columns),
+        )
+
+    normalized_bundle = DatasetBundle(
+        students=normalized_frames["students"],
+        tests=normalized_frames["tests"],
+        questions=normalized_frames["questions"],
+        attempts=normalized_frames["attempts"],
+    )
+
+    verify_normalization_integrity(
+        datasets,
+        normalized_bundle,
+    )
+
+    normalized_report = validate_all_datasets(
+        normalized_bundle
+    )
+
+    if not normalized_report.can_proceed:
+
+        raise DataEligibilityError(
+            "Normalized data failed semantic validation."
+        )
+
+    logger.info(
+        "Normalization completed successfully"
+    )
+
+    return normalized_bundle, stages
