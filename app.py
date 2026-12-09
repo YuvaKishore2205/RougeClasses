@@ -12,6 +12,10 @@ import streamlit as st
 from src.ui.styling import apply_styles
 from src.ui.theme import COLORS, FONTS
 
+from src.ui.data_quality import render_data_quality
+
+from src.services.data_quality_service import DataQualityService
+
 # --------------------------------------------------
 # Application configuration
 # --------------------------------------------------
@@ -141,7 +145,7 @@ with st.sidebar:
     st.divider()
 
     st.caption("Development version 0.1.0")
-    st.caption("Phase 1 · Environment setup")
+    st.caption("Phase 2 · Data foundation")
 
 
 # --------------------------------------------------
@@ -208,31 +212,66 @@ if page == "Overview":
 # Student Intelligence
 # --------------------------------------------------
 
+
 elif page == "Student Intelligence":
+
     st.title("Student Intelligence")
 
-    st.caption(
-        "Individual assessment performance, learning gaps and study recommendations."
+    eligibility = (
+        DataQualityService()
+        .get_analytics_eligibility()
     )
 
-    st.info(
-        "Student analytics will be implemented during the upcoming development phases."
-    )
+    if not eligibility["can_proceed"]:
 
+        st.error(
+            "Student analytics unavailable: "
+            + eligibility["reason"]
+        )
 
-# --------------------------------------------------
-# Teacher Intelligence
-# --------------------------------------------------
+        st.info(
+            "Visit the Data Quality workspace "
+            "and run validation."
+        )
+
+    else:
+
+        st.info(
+            "Data foundation validated. "
+            "Student Intelligence will be implemented "
+            "in upcoming phases."
+        )
+
 
 elif page == "Teacher Intelligence":
+
     st.title("Teacher Intelligence")
 
-    st.caption(
-        "Batch performance, chapter-level insights "
-        "and academic intervention priorities."
+    eligibility = (
+        DataQualityService()
+        .get_analytics_eligibility()
     )
 
-    st.info("Teacher analytics will be implemented after the core intelligence engine.")
+    if not eligibility["can_proceed"]:
+
+        st.error(
+            "Teacher analytics unavailable: "
+            + eligibility["reason"]
+        )
+
+        st.info(
+            "Visit the Data Quality workspace "
+            "and run validation."
+        )
+
+    else:
+
+        st.info(
+            "Data foundation validated. "
+            "Teacher Intelligence will be implemented "
+            "in upcoming phases."
+        )
+
 
 
 # --------------------------------------------------
@@ -240,55 +279,7 @@ elif page == "Teacher Intelligence":
 # --------------------------------------------------
 
 elif page == "Data Quality":
-    st.title("Data Quality")
-
-    st.caption("Dataset integrity, validation and documented limitations.")
-
-    st.dataframe(
-        inventory,
-        use_container_width=True,
-        hide_index=True,
-    )
-
-    st.warning(
-        "File availability does not establish "
-        "dataset validity. Detailed validation "
-        "will be implemented in Phase 2."
-    )
-
-    if not inventory.empty:
-        chart_data = inventory.dropna(subset=["Rows"])
-
-        if not chart_data.empty:
-            fig = px.bar(
-                chart_data,
-                x="Dataset",
-                y="Rows",
-                text="Rows",
-                title="Dataset record counts",
-                color_discrete_sequence=[COLORS["deep_teal"]],
-            )
-
-            fig.update_layout(
-                font_family=FONTS["primary"],
-                font_color=COLORS["graphite"],
-                paper_bgcolor=COLORS["surface"],
-                plot_bgcolor=COLORS["surface"],
-                showlegend=False,
-                xaxis_title=None,
-                yaxis_title="Records",
-            )
-
-            fig.update_traces(
-                texttemplate="%{text:,.0f}",
-                textposition="outside",
-                cliponaxis=False,
-            )
-
-            st.plotly_chart(
-                fig,
-                use_container_width=True,
-            )
+   render_data_quality()
 
 
 # --------------------------------------------------

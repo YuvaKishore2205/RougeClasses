@@ -96,3 +96,54 @@ implementation support and debugging.
 
 The final documentation will record the actual tools,
 libraries, methods and assistance used.
+
+## Development Status
+
+### Phase 1 — Project Foundation
+
+- Python virtual environment and dependency management
+- Modular project structure
+- Git version control
+- RougeClasses academic analytics design system
+- Initial Streamlit application
+
+### Phase 2 — Data Foundation
+
+- Centralized configuration and dataset schemas
+- Reusable CSV data loading
+- Structural and semantic validation
+- Identifier and relationship integrity checks
+- Exploratory data analysis
+- SHA-256 dataset fingerprinting
+- Structured JSON and Markdown validation reports
+- Automated unit, regression and integration tests
+- Interactive Data Quality dashboard
+- Analytical eligibility safeguards
+
+### Known Source-Data Limitations
+
+The supplied synthetic dataset contains non-unique original question and attempt identifiers.
+
+The pipeline preserves valid assessment records and uses a validated composite attempt key. Direct question-ID joins are prohibited.
+
+Supported analytical operations are explicitly separated from unsupported diagnostic claims.
+
+### Running Data Validation
+
+```powershell
+python -m scripts.generate_quality_report
+```
+
+### Running Automated Tests
+
+```powershell
+python -m pytest -v
+```
+
+### Running the Application
+
+```powershell
+python -m streamlit run app.py
+```
+
+Navigate to the Data Quality workspace to inspect validation results, regenerate reports and review analytical eligibility.
