@@ -70,3 +70,6 @@ dist/
 
 # Generated EDA report containing assessment results
 docs/EDA_REPORT.md
+
+# Generated data quality documentation
+docs/DATA_QUALITY_REPORT.md
