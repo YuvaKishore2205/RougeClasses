@@ -56,6 +56,9 @@ from src.features.historical_features import (
     add_historical_features,
 )
 
+from src.data.validator import validate_all_datasets
+from src.config import EXPECTED_PROCESSED_COLUMNS
+
 logger = logging.getLogger(__name__)
 
 
@@ -805,3 +808,226 @@ def prepare_historical_attempts(
     )
 
     return result, stages
+
+
+def validate_final_dataset(
+    dataframe: pd.DataFrame,
+    expected_rows: int,
+) -> None:
+    """Verify intelligence-ready dataset integrity."""
+
+    validate_attempt_uids(dataframe)
+
+    if len(dataframe) != expected_rows:
+
+        raise PreprocessingError(
+            "Final dataset row count mismatch."
+        )
+
+    if len(dataframe.columns) != EXPECTED_PROCESSED_COLUMNS:
+
+        raise PreprocessingError(
+            "Unexpected final dataset column count."
+        )
+
+    if not dataframe.columns.is_unique:
+
+        raise PreprocessingError(
+            "Duplicate final dataset columns."
+        )
+
+    nullable_columns = {
+        "selected_option",
+        "is_fast",
+        "is_slow",
+        "is_unusually_fast",
+        "is_unusually_slow",
+        "prior_topic_accuracy",
+        "prior_topic_miss_rate",
+        "prior_subject_accuracy",
+        "prior_mean_score_fraction",
+    }
+
+    for column in dataframe.columns:
+
+        if (
+            column not in nullable_columns
+            and dataframe[column].isna().any()
+        ):
+
+            raise PreprocessingError(
+                f"Unexpected missing values: {column}"
+            )
+
+    response_count = (
+        dataframe["is_correct"].astype(int)
+        + dataframe["is_incorrect"].astype(int)
+        + dataframe["is_skipped"].astype(int)
+    )
+
+    if not response_count.eq(1).all():
+
+        raise PreprocessingError(
+            "Invalid response category indicators."
+        )
+
+    if not dataframe["is_attempted"].eq(
+        ~dataframe["is_skipped"].astype("boolean")
+    ).all():
+
+        raise PreprocessingError(
+            "Invalid attempt indicators."
+        )
+
+    if not (
+        dataframe["marks_awarded"]
+        + dataframe["marks_lost"]
+    ).eq(dataframe["max_marks"]).all():
+
+        raise PreprocessingError(
+            "Scoring conservation failed."
+        )
+
+    attempted = dataframe["is_attempted"]
+
+    timing_columns = [
+        "is_fast",
+        "is_slow",
+        "is_unusually_fast",
+        "is_unusually_slow",
+    ]
+
+    if dataframe.loc[
+        attempted,
+        timing_columns,
+    ].isna().any().any():
+
+        raise PreprocessingError(
+            "Missing attempted-response timing indicators."
+        )
+
+    if dataframe.loc[
+        ~attempted,
+        timing_columns,
+    ].notna().any().any():
+
+        raise PreprocessingError(
+            "Skipped responses contain timing classifications."
+        )
+
+    fast_slow = (
+        dataframe.loc[attempted, "is_fast"].astype(int)
+        + dataframe.loc[attempted, "is_slow"].astype(int)
+    )
+
+    if not fast_slow.eq(1).all():
+
+        raise PreprocessingError(
+            "Invalid fast/slow classification."
+        )
+
+    if not (
+        dataframe["prior_topic_correct"]
+        + dataframe["prior_topic_incorrect"]
+    ).eq(
+        dataframe["prior_topic_attempted"]
+    ).all():
+
+        raise PreprocessingError(
+            "Historical attempted counts are inconsistent."
+        )
+
+    if not (
+        dataframe["prior_topic_attempted"]
+        + dataframe["prior_topic_skipped"]
+    ).eq(
+        dataframe["prior_topic_questions"]
+    ).all():
+
+        raise PreprocessingError(
+            "Historical topic counts are inconsistent."
+        )
+
+    first_test = dataframe["prior_test_count"].eq(0)
+
+    if dataframe.loc[
+        first_test,
+        "prior_topic_questions",
+    ].ne(0).any():
+
+        raise PreprocessingError(
+            "First-test historical leakage detected."
+        )
+
+    logger.info(
+        "Final dataset integrity checks passed."
+    )
+
+
+
+def build_intelligence_dataset(
+    datasets: DatasetBundle,
+) -> tuple[pd.DataFrame, list[PreprocessingStage]]:
+    """Execute the complete validated preprocessing pipeline."""
+
+    validation = validate_all_datasets(datasets)
+
+    if not validation.can_proceed:
+
+        raise PreprocessingError(
+            "Source validation blocked preprocessing."
+        )
+
+    all_stages: list[PreprocessingStage] = []
+
+    # Stage 1: Dataset normalization
+
+    normalized, stages = normalize_datasets(
+        datasets
+    )
+
+    all_stages.extend(stages)
+
+    # Stage 2: Attempt identity generation
+
+    identified, stage = prepare_attempt_identity(
+        normalized
+    )
+
+    all_stages.append(stage)
+
+    # Stage 3: Contextual enrichment and scoring
+
+    enriched, stages = prepare_enriched_attempts(
+        normalized,
+        identified,
+    )
+
+    all_stages.extend(stages)
+
+    # Stage 4: Timing and position features
+
+    timed, stages = prepare_timing_attempts(
+        normalized,
+        enriched,
+    )
+
+    all_stages.extend(stages)
+
+    # Stage 5: Historical features
+
+    result, stages = prepare_historical_attempts(
+        timed
+    )
+
+    all_stages.extend(stages)
+
+    # Stage 6: Final dataset integrity validation
+
+    validate_final_dataset(
+        result,
+        expected_rows=len(datasets.attempts),
+    )
+
+    return result, all_stages
+

@@ -147,3 +147,34 @@ python -m streamlit run app.py
 ```
 
 Navigate to the Data Quality workspace to inspect validation results, regenerate reports and review analytical eligibility.
+
+## Data Preparation
+
+Generate the intelligence-ready assessment dataset:
+
+    python -m scripts.generate_quality_report
+    python -m scripts.prepare_data
+
+The preprocessing pipeline performs:
+
+- Source data validation
+- Datatype normalization
+- Composite attempt identity generation
+- Safe contextual enrichment
+- Response and scoring feature engineering
+- Difficulty-adjusted timing analysis
+- Assessment position analysis
+- Leakage-safe historical performance analysis
+- Final dataset integrity validation
+
+The supplied dataset produces 22,500 records
+with 54 columns, including 35 engineered features.
+
+Generated files:
+
+- data/processed/enriched_attempts.csv
+- data/processed/preprocessing_report.json
+
+Processed datasets are excluded from version control.
+Raw data fingerprints and processed file checksums
+are used to detect stale or modified datasets.
