@@ -67,3 +67,6 @@ dist/
 
 # Preserve directory placeholders
 !.gitkeep
+
+# Generated EDA report containing assessment results
+docs/EDA_REPORT.md
