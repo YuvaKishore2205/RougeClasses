@@ -74,10 +74,11 @@ def validate_raw_attempt_contract(
     validate_composite_identity(dataframe)
 
 
+
 def validate_composite_identity(
     dataframe: pd.DataFrame,
 ) -> None:
-    """Verify that composite attempt keys are complete."""
+    """Verify complete and unique normalized attempt keys."""
 
     require_columns(
         dataframe,
@@ -87,7 +88,7 @@ def validate_composite_identity(
 
     keys = dataframe[
         list(ATTEMPT_IDENTITY_COLUMNS)
-    ]
+    ].copy()
 
     for column in ATTEMPT_IDENTITY_COLUMNS:
 
@@ -106,6 +107,43 @@ def validate_composite_identity(
                 f"Missing composite key values: {column}"
             )
 
+    keys["test_id"] = (
+        keys["test_id"].astype("string")
+    )
+
+    try:
+
+        orders = pd.to_numeric(
+            keys["question_order"],
+            errors="raise",
+        )
+
+        keys["question_order"] = (
+            orders.astype("Int64")
+        )
+
+    except (
+        ValueError,
+        TypeError,
+        OverflowError,
+    ) as exc:
+
+        raise FeatureContractError(
+            "Question order must contain valid integers."
+        ) from exc
+
+    if keys["question_order"].isna().any():
+
+        raise FeatureContractError(
+            "Question order cannot be missing."
+        )
+
+    if keys["question_order"].le(0).any():
+
+        raise FeatureContractError(
+            "Question order must be positive."
+        )
+
     duplicate_mask = keys.duplicated(
         keep=False
     )
@@ -116,6 +154,7 @@ def validate_composite_identity(
             "Composite attempt key is not unique. "
             f"Affected rows: {int(duplicate_mask.sum())}"
         )
+
 
 
 def validate_record_preservation(

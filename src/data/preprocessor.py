@@ -34,6 +34,11 @@ from src.data.preprocessing_models import (
 )
 from src.data.validator import validate_all_datasets
 
+from src.data.identity import (
+    add_attempt_identity,
+    validate_attempt_uids,
+)
+
 
 logger = logging.getLogger(__name__)
 
@@ -493,3 +498,53 @@ def normalize_datasets(
     )
 
     return normalized_bundle, stages
+
+
+def prepare_attempt_identity(
+    datasets: DatasetBundle,
+) -> tuple[pd.DataFrame, PreprocessingStage]:
+    """Generate verified identities for normalized attempts."""
+
+    logger.info(
+        "Starting attempt identity generation"
+    )
+
+    original = datasets.attempts
+
+    start = perf_counter()
+
+    identified = add_attempt_identity(
+        original
+    )
+
+    validate_attempt_uids(
+        identified
+    )
+
+    validate_record_preservation(
+        original,
+        identified,
+    )
+
+    duration = perf_counter() - start
+
+    stage = PreprocessingStage(
+        name="generate_attempt_identity",
+
+        input_rows=len(original),
+
+        output_rows=len(identified),
+
+        input_columns=len(original.columns),
+
+        output_columns=len(identified.columns),
+
+        duration_seconds=round(duration, 6),
+    )
+
+    logger.info(
+        "Generated %d unique attempt identities",
+        identified["attempt_uid"].nunique(),
+    )
+
+    return identified, stage
