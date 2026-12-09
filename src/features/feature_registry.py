@@ -1,313 +1,204 @@
 
-"""Central registry of engineered assessment features."""
+"""Central registry of implemented analytical features."""
 
 from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
 class FeatureDefinition:
-    """Metadata describing one engineered feature."""
 
     name: str
-
     group: str
-
     dtype: str
-
     description: str
-
     nullable: bool = False
-
     historical: bool = False
 
 
 FEATURES = (
-
-    # Identity and context
-
+    # Identity
     FeatureDefinition(
-        "attempt_uid",
-        "identity",
-        "string",
-        "Unique internal composite attempt identifier.",
+        "attempt_uid", "identity", "string",
+        "Unique internal attempt identifier."
     ),
 
+    # Context
     FeatureDefinition(
-        "student_name",
-        "context",
-        "string",
-        "Student display name from the student table.",
+        "student_name", "context", "string",
+        "Student display name."
+    ),
+    FeatureDefinition(
+        "batch_id", "context", "string",
+        "Student batch identifier."
+    ),
+    FeatureDefinition(
+        "baseline_level", "context", "string",
+        "Initial student baseline category."
+    ),
+    FeatureDefinition(
+        "enrollment_month", "context", "string",
+        "Student enrollment month."
+    ),
+    FeatureDefinition(
+        "test_type", "context", "string",
+        "Assessment type."
+    ),
+    FeatureDefinition(
+        "test_number", "context", "Int64",
+        "Sequential assessment number."
+    ),
+    FeatureDefinition(
+        "questions_in_test", "context", "Int64",
+        "Number of questions in the assessment."
     ),
 
+    # Response
     FeatureDefinition(
-        "batch_id",
-        "context",
-        "string",
-        "Student batch identifier.",
+        "is_attempted", "response", "boolean",
+        "Whether a response was attempted."
+    ),
+    FeatureDefinition(
+        "is_incorrect", "response", "boolean",
+        "Whether the response was incorrect."
     ),
 
+    # Scoring
     FeatureDefinition(
-        "baseline_level",
-        "context",
-        "string",
-        "Supplied student baseline category.",
+        "marks_lost", "scoring", "Float64",
+        "Maximum marks minus awarded marks."
     ),
-
     FeatureDefinition(
-        "enrollment_month",
-        "context",
-        "string",
-        "Supplied enrollment month.",
-    ),
-
-    FeatureDefinition(
-        "test_number",
-        "context",
-        "Int64",
-        "Assessment sequence number.",
-    ),
-
-    FeatureDefinition(
-        "test_type",
-        "context",
-        "string",
-        "Supplied assessment type.",
-    ),
-
-    FeatureDefinition(
-        "questions_in_test",
-        "context",
-        "Int64",
-        "Declared number of questions in the test.",
-    ),
-
-    # Response and scoring
-
-    FeatureDefinition(
-        "is_attempted",
-        "response",
-        "boolean",
-        "Whether a response was attempted.",
-    ),
-
-    FeatureDefinition(
-        "is_incorrect",
-        "response",
-        "boolean",
-        "Whether an attempted response was incorrect.",
-    ),
-
-    FeatureDefinition(
-        "marks_lost",
-        "scoring",
-        "Float64",
-        "Maximum marks minus awarded marks.",
-    ),
-
-    FeatureDefinition(
-        "score_fraction",
-        "scoring",
-        "Float64",
-        "Awarded marks divided by maximum marks.",
+        "score_fraction", "scoring", "Float64",
+        "Awarded marks divided by maximum marks."
     ),
 
     # Timing
-
     FeatureDefinition(
-        "expected_time_seconds",
-        "timing",
-        "Float64",
-        "Verified difficulty-level timing reference.",
-        nullable=True,
+        "expected_time_seconds", "timing", "Float64",
+        "Difficulty-adjusted expected response time."
+    ),
+    FeatureDefinition(
+        "time_ratio", "timing", "Float64",
+        "Recorded time divided by expected time."
+    ),
+    FeatureDefinition(
+        "is_fast", "timing", "boolean",
+        "Attempted response with time ratio <= 1.",
+        nullable=True
+    ),
+    FeatureDefinition(
+        "is_slow", "timing", "boolean",
+        "Attempted response with time ratio > 1.",
+        nullable=True
+    ),
+    FeatureDefinition(
+        "is_unusually_fast", "timing", "boolean",
+        "Attempted response with time ratio <= 0.5.",
+        nullable=True
+    ),
+    FeatureDefinition(
+        "is_unusually_slow", "timing", "boolean",
+        "Attempted response with time ratio >= 1.5.",
+        nullable=True
     ),
 
+    # Position
     FeatureDefinition(
-        "time_ratio",
-        "timing",
-        "Float64",
-        "Actual time divided by expected time.",
-        nullable=True,
+        "position_fraction", "position", "Float64",
+        "Question order divided by assessment size."
     ),
-
     FeatureDefinition(
-        "time_difference_seconds",
-        "timing",
-        "Float64",
-        "Actual time minus expected time.",
-        nullable=True,
+        "position_band", "position", "string",
+        "Early, middle or late assessment position."
     ),
-
     FeatureDefinition(
-        "is_fast",
-        "timing",
-        "boolean",
-        "Attempted response at or below timing threshold.",
-        nullable=True,
-    ),
-
-    FeatureDefinition(
-        "is_slow",
-        "timing",
-        "boolean",
-        "Attempted response above timing threshold.",
-        nullable=True,
-    ),
-
-    FeatureDefinition(
-        "timing_available",
-        "timing",
-        "boolean",
-        "Whether a valid timing comparison is available.",
-    ),
-
-    # Question position
-
-    FeatureDefinition(
-        "question_position_ratio",
-        "position",
-        "Float64",
-        "Question order divided by test question count.",
-    ),
-
-    FeatureDefinition(
-        "test_position_band",
-        "position",
-        "string",
-        "Early, middle or late question position.",
-    ),
-
-    FeatureDefinition(
-        "cumulative_time_seconds",
-        "position",
-        "Float64",
-        "Recorded time accumulated in question order.",
-        nullable=True,
+        "cumulative_time_seconds", "position", "Float64",
+        "Cumulative recorded time in question order."
     ),
 
     # Historical topic performance
-
     FeatureDefinition(
-        "prior_topic_questions",
-        "history",
-        "Int64",
-        "Previous questions in the same topic.",
-        historical=True,
+        "prior_topic_questions", "history", "Int64",
+        "Previous topic question exposure.",
+        historical=True
     ),
-
     FeatureDefinition(
-        "prior_topic_attempts",
-        "history",
-        "Int64",
-        "Previous attempted questions in the same topic.",
-        historical=True,
+        "prior_topic_attempted", "history", "Int64",
+        "Previously attempted topic questions.",
+        historical=True
     ),
-
     FeatureDefinition(
-        "prior_topic_correct",
-        "history",
-        "Int64",
-        "Previous correct answers in the same topic.",
-        historical=True,
+        "prior_topic_correct", "history", "Int64",
+        "Previous correct topic responses.",
+        historical=True
     ),
-
     FeatureDefinition(
-        "prior_topic_incorrect",
-        "history",
-        "Int64",
-        "Previous incorrect answers in the same topic.",
-        historical=True,
+        "prior_topic_incorrect", "history", "Int64",
+        "Previous incorrect topic responses.",
+        historical=True
     ),
-
     FeatureDefinition(
-        "prior_topic_skipped",
-        "history",
-        "Int64",
-        "Previous skipped questions in the same topic.",
-        historical=True,
+        "prior_topic_skipped", "history", "Int64",
+        "Previous skipped topic questions.",
+        historical=True
     ),
-
     FeatureDefinition(
-        "prior_topic_accuracy",
-        "history",
-        "Float64",
-        "Previous correct answers divided by attempts.",
+        "prior_topic_accuracy", "history", "Float64",
+        "Previous correct responses divided by attempts.",
         nullable=True,
-        historical=True,
+        historical=True
     ),
-
     FeatureDefinition(
-        "prior_topic_mean_time_ratio",
-        "history",
-        "Float64",
-        "Mean timing ratio of previous valid attempts.",
+        "prior_topic_miss_rate", "history", "Float64",
+        "Previous incorrect and skipped question rate.",
         nullable=True,
-        historical=True,
+        historical=True
     ),
-
     FeatureDefinition(
-        "prior_topic_tests",
-        "history",
-        "Int64",
-        "Previous tests containing the same topic.",
-        historical=True,
-    ),
-
-    # Historical chapter performance
-
-    FeatureDefinition(
-        "prior_chapter_attempts",
-        "history",
-        "Int64",
-        "Previous attempted questions in the chapter.",
-        historical=True,
-    ),
-
-    FeatureDefinition(
-        "prior_chapter_accuracy",
-        "history",
-        "Float64",
-        "Previous chapter accuracy.",
-        nullable=True,
-        historical=True,
+        "prior_topic_tests", "history", "Int64",
+        "Previous tests containing the topic.",
+        historical=True
     ),
 
     # Historical subject performance
-
     FeatureDefinition(
-        "prior_subject_attempts",
-        "history",
-        "Int64",
-        "Previous attempted questions in the subject.",
-        historical=True,
+        "prior_subject_questions", "history", "Int64",
+        "Previous subject question exposure.",
+        historical=True
     ),
-
     FeatureDefinition(
-        "prior_subject_accuracy",
-        "history",
-        "Float64",
+        "prior_subject_accuracy", "history", "Float64",
         "Previous subject accuracy.",
         nullable=True,
-        historical=True,
+        historical=True
     ),
 
-    # Evidence availability
-
+    # Historical assessment performance
     FeatureDefinition(
-        "has_topic_history",
-        "evidence",
-        "boolean",
-        "Whether previous topic observations exist.",
-        historical=True,
+        "prior_test_count", "history", "Int64",
+        "Number of previously completed assessments.",
+        historical=True
+    ),
+    FeatureDefinition(
+        "prior_mean_score_fraction", "history", "Float64",
+        "Mean normalized previous assessment score.",
+        nullable=True,
+        historical=True
     ),
 
+    # Evidence
+    FeatureDefinition(
+        "has_topic_history", "evidence", "boolean",
+        "Whether previous topic exposure exists.",
+        historical=True
+    ),
     FeatureDefinition(
         "has_sufficient_topic_history",
         "evidence",
         "boolean",
-        "Whether minimum topic evidence thresholds are met.",
-        historical=True,
+        "Whether minimum historical evidence is available.",
+        historical=True
     ),
-
 )
 
 
@@ -320,18 +211,11 @@ FEATURE_REGISTRY = {
 if len(FEATURE_REGISTRY) != len(FEATURES):
 
     raise RuntimeError(
-        "Duplicate feature names detected."
+        "Duplicate feature definitions detected."
     )
 
 
 def get_feature(name: str) -> FeatureDefinition:
-    """Return a feature definition by name."""
-
-    if name not in FEATURE_REGISTRY:
-
-        raise KeyError(
-            f"Unknown feature: {name}"
-        )
 
     return FEATURE_REGISTRY[name]
 
@@ -339,7 +223,6 @@ def get_feature(name: str) -> FeatureDefinition:
 def get_features_by_group(
     group: str,
 ) -> tuple[FeatureDefinition, ...]:
-    """Return all features belonging to a group."""
 
     return tuple(
         feature
@@ -349,23 +232,20 @@ def get_features_by_group(
 
 
 def get_feature_names() -> tuple[str, ...]:
-    """Return engineered feature names."""
 
     return tuple(FEATURE_REGISTRY)
 
 
-def get_historical_features() -> tuple[str, ...]:
-    """Return features requiring previous-test evidence."""
+def get_historical_features() -> tuple[FeatureDefinition, ...]:
 
     return tuple(
-        feature.name
+        feature
         for feature in FEATURES
         if feature.historical
     )
 
 
 def get_feature_dtypes() -> dict[str, str]:
-    """Return expected pandas feature dtypes."""
 
     return {
         feature.name: feature.dtype

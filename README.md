@@ -178,3 +178,58 @@ Generated files:
 Processed datasets are excluded from version control.
 Raw data fingerprints and processed file checksums
 are used to detect stale or modified datasets.
+
+
+## Phase 3 — Data Preprocessing
+
+Status: Completed after successful verification.
+
+### Implemented Features
+
+- Safe datatype normalization
+- Composite attempt identifiers
+- Student and assessment enrichment
+- Response and scoring features
+- Difficulty-adjusted timing features
+- Assessment position features
+- Leakage-safe historical performance features
+- Processed dataset persistence
+- Dataset fingerprint verification
+- Feature contract validation
+
+### Generate Processed Data
+
+    python -m scripts.prepare_data
+
+### Verify Preprocessing
+
+    python -m scripts.verify_preprocessing
+
+### Run Automated Tests
+
+    python -m pytest -v
+
+### Dataset Summary
+
+- Assessment records: 22,500
+- Original columns: 19
+- Engineered features: 35
+- Total columns: 54
+- Students: 50
+- Assessment sessions: 250
+
+### Analytical Limitations
+
+The supplied dataset contains duplicate original
+question and attempt identifiers.
+
+The preprocessing pipeline preserves the original
+identifiers and generates unique internal attempt
+identifiers using validated composite keys.
+
+Historical features exclude current and future
+assessment outcomes.
+
+Timing classifications and historical evidence
+thresholds are transparent heuristics, not
+confirmed learning or psychological diagnoses.

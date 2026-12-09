@@ -59,6 +59,17 @@ from src.features.historical_features import (
 from src.data.validator import validate_all_datasets
 from src.config import EXPECTED_PROCESSED_COLUMNS
 
+from src.data.preprocessing_contracts import (
+    validate_enriched_attempt_contract,
+)
+
+from src.features.feature_registry import (
+    get_feature_names,
+    get_feature_dtypes,
+)
+
+from src.data.schemas import ATTEMPTS_SCHEMA
+
 logger = logging.getLogger(__name__)
 
 
@@ -965,6 +976,7 @@ def validate_final_dataset(
 
 
 
+
 def build_intelligence_dataset(
     datasets: DatasetBundle,
 ) -> tuple[pd.DataFrame, list[PreprocessingStage]]:
@@ -1022,7 +1034,49 @@ def build_intelligence_dataset(
 
     all_stages.extend(stages)
 
-    # Stage 6: Final dataset integrity validation
+    # Stage 6: Feature schema verification
+
+    expected_columns = [
+        *ATTEMPTS_SCHEMA.required_columns,
+        *get_feature_names(),
+    ]
+
+    if set(result.columns) != set(expected_columns):
+
+        missing = (
+            set(expected_columns)
+            - set(result.columns)
+        )
+
+        unexpected = (
+            set(result.columns)
+            - set(expected_columns)
+        )
+
+        raise PreprocessingError(
+            f"Feature schema mismatch. "
+            f"Missing: {missing}; "
+            f"Unexpected: {unexpected}"
+        )
+
+    # Ensure deterministic column ordering.
+
+    result = result[expected_columns].copy()
+
+    # Stage 7: Analytical datatype enforcement
+
+    for column, dtype in get_feature_dtypes().items():
+
+        result[column] = result[column].astype(dtype)
+
+    # Stage 8: Enriched dataset contract validation
+
+    validate_enriched_attempt_contract(
+        result,
+        original=datasets.attempts,
+    )
+
+    # Stage 9: Final dataset integrity validation
 
     validate_final_dataset(
         result,
@@ -1030,4 +1084,5 @@ def build_intelligence_dataset(
     )
 
     return result, all_stages
+
 

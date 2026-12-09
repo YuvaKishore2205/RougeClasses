@@ -14,41 +14,41 @@ The feature registry defines the planned intelligence-ready dataset contract.
 
 | Feature | Group | Data type | Nullable | Historical | Description |
 |---|---|---|---|---|---|
-| `attempt_uid` | identity | string | No | No | Unique internal composite attempt identifier. |
-| `student_name` | context | string | No | No | Student display name from the student table. |
+| `attempt_uid` | identity | string | No | No | Unique internal attempt identifier. |
+| `student_name` | context | string | No | No | Student display name. |
 | `batch_id` | context | string | No | No | Student batch identifier. |
-| `baseline_level` | context | string | No | No | Supplied student baseline category. |
-| `enrollment_month` | context | string | No | No | Supplied enrollment month. |
-| `test_number` | context | Int64 | No | No | Assessment sequence number. |
-| `test_type` | context | string | No | No | Supplied assessment type. |
-| `questions_in_test` | context | Int64 | No | No | Declared number of questions in the test. |
+| `baseline_level` | context | string | No | No | Initial student baseline category. |
+| `enrollment_month` | context | string | No | No | Student enrollment month. |
+| `test_type` | context | string | No | No | Assessment type. |
+| `test_number` | context | Int64 | No | No | Sequential assessment number. |
+| `questions_in_test` | context | Int64 | No | No | Number of questions in the assessment. |
 | `is_attempted` | response | boolean | No | No | Whether a response was attempted. |
-| `is_incorrect` | response | boolean | No | No | Whether an attempted response was incorrect. |
+| `is_incorrect` | response | boolean | No | No | Whether the response was incorrect. |
 | `marks_lost` | scoring | Float64 | No | No | Maximum marks minus awarded marks. |
 | `score_fraction` | scoring | Float64 | No | No | Awarded marks divided by maximum marks. |
-| `expected_time_seconds` | timing | Float64 | Yes | No | Verified difficulty-level timing reference. |
-| `time_ratio` | timing | Float64 | Yes | No | Actual time divided by expected time. |
-| `time_difference_seconds` | timing | Float64 | Yes | No | Actual time minus expected time. |
-| `is_fast` | timing | boolean | Yes | No | Attempted response at or below timing threshold. |
-| `is_slow` | timing | boolean | Yes | No | Attempted response above timing threshold. |
-| `timing_available` | timing | boolean | No | No | Whether a valid timing comparison is available. |
-| `question_position_ratio` | position | Float64 | No | No | Question order divided by test question count. |
-| `test_position_band` | position | string | No | No | Early, middle or late question position. |
-| `cumulative_time_seconds` | position | Float64 | Yes | No | Recorded time accumulated in question order. |
-| `prior_topic_questions` | history | Int64 | No | Yes | Previous questions in the same topic. |
-| `prior_topic_attempts` | history | Int64 | No | Yes | Previous attempted questions in the same topic. |
-| `prior_topic_correct` | history | Int64 | No | Yes | Previous correct answers in the same topic. |
-| `prior_topic_incorrect` | history | Int64 | No | Yes | Previous incorrect answers in the same topic. |
-| `prior_topic_skipped` | history | Int64 | No | Yes | Previous skipped questions in the same topic. |
-| `prior_topic_accuracy` | history | Float64 | Yes | Yes | Previous correct answers divided by attempts. |
-| `prior_topic_mean_time_ratio` | history | Float64 | Yes | Yes | Mean timing ratio of previous valid attempts. |
-| `prior_topic_tests` | history | Int64 | No | Yes | Previous tests containing the same topic. |
-| `prior_chapter_attempts` | history | Int64 | No | Yes | Previous attempted questions in the chapter. |
-| `prior_chapter_accuracy` | history | Float64 | Yes | Yes | Previous chapter accuracy. |
-| `prior_subject_attempts` | history | Int64 | No | Yes | Previous attempted questions in the subject. |
+| `expected_time_seconds` | timing | Float64 | No | No | Difficulty-adjusted expected response time. |
+| `time_ratio` | timing | Float64 | No | No | Recorded time divided by expected time. |
+| `is_fast` | timing | boolean | Yes | No | Attempted response with time ratio <= 1. |
+| `is_slow` | timing | boolean | Yes | No | Attempted response with time ratio > 1. |
+| `is_unusually_fast` | timing | boolean | Yes | No | Attempted response with time ratio <= 0.5. |
+| `is_unusually_slow` | timing | boolean | Yes | No | Attempted response with time ratio >= 1.5. |
+| `position_fraction` | position | Float64 | No | No | Question order divided by assessment size. |
+| `position_band` | position | string | No | No | Early, middle or late assessment position. |
+| `cumulative_time_seconds` | position | Float64 | No | No | Cumulative recorded time in question order. |
+| `prior_topic_questions` | history | Int64 | No | Yes | Previous topic question exposure. |
+| `prior_topic_attempted` | history | Int64 | No | Yes | Previously attempted topic questions. |
+| `prior_topic_correct` | history | Int64 | No | Yes | Previous correct topic responses. |
+| `prior_topic_incorrect` | history | Int64 | No | Yes | Previous incorrect topic responses. |
+| `prior_topic_skipped` | history | Int64 | No | Yes | Previous skipped topic questions. |
+| `prior_topic_accuracy` | history | Float64 | Yes | Yes | Previous correct responses divided by attempts. |
+| `prior_topic_miss_rate` | history | Float64 | Yes | Yes | Previous incorrect and skipped question rate. |
+| `prior_topic_tests` | history | Int64 | No | Yes | Previous tests containing the topic. |
+| `prior_subject_questions` | history | Int64 | No | Yes | Previous subject question exposure. |
 | `prior_subject_accuracy` | history | Float64 | Yes | Yes | Previous subject accuracy. |
-| `has_topic_history` | evidence | boolean | No | Yes | Whether previous topic observations exist. |
-| `has_sufficient_topic_history` | evidence | boolean | No | Yes | Whether minimum topic evidence thresholds are met. |
+| `prior_test_count` | history | Int64 | No | Yes | Number of previously completed assessments. |
+| `prior_mean_score_fraction` | history | Float64 | Yes | Yes | Mean normalized previous assessment score. |
+| `has_topic_history` | evidence | boolean | No | Yes | Whether previous topic exposure exists. |
+| `has_sufficient_topic_history` | evidence | boolean | No | Yes | Whether minimum historical evidence is available. |
 
 ## Historical Feature Policy
 

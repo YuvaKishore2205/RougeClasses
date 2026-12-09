@@ -9,7 +9,7 @@ from pathlib import Path
 # ==================================================
 
 APP_NAME = "RougeClasses Intelligence"
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.3.0"
 
 RANDOM_SEED = 42
 
