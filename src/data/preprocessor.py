@@ -52,6 +52,10 @@ from src.features.timing_features import (
     add_timing_features,
 )
 
+from src.features.historical_features import (
+    add_historical_features,
+)
+
 logger = logging.getLogger(__name__)
 
 
@@ -749,3 +753,55 @@ def prepare_timing_attempts(
     )
 
     return positioned, stages
+
+
+def prepare_historical_attempts(
+    timed_attempts: pd.DataFrame,
+) -> tuple[pd.DataFrame, list[PreprocessingStage]]:
+    """Generate leakage-safe historical features."""
+
+    validate_attempt_uids(timed_attempts)
+
+    logger.info(
+        "Starting historical feature engineering"
+    )
+
+    start = perf_counter()
+
+    result = add_historical_features(
+        timed_attempts
+    )
+
+    stages = [
+        PreprocessingStage(
+            name="generate_historical_features",
+            input_rows=len(timed_attempts),
+            output_rows=len(result),
+            input_columns=len(timed_attempts.columns),
+            output_columns=len(result.columns),
+            duration_seconds=round(
+                perf_counter() - start,
+                6,
+            ),
+        )
+    ]
+
+    validate_record_preservation(
+        timed_attempts,
+        result,
+    )
+
+    if len(result.columns) != (
+        len(timed_attempts.columns) + 14
+    ):
+        raise PreprocessingError(
+            "Unexpected historical feature count."
+        )
+
+    logger.info(
+        "Historical features completed: %d rows, %d columns",
+        len(result),
+        len(result.columns),
+    )
+
+    return result, stages
