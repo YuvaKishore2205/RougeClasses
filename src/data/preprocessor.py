@@ -45,6 +45,13 @@ from src.features.response_features import (
     add_response_and_scoring_features,
 )
 
+from src.features.position_features import (
+    add_position_features,
+)
+from src.features.timing_features import (
+    add_timing_features,
+)
+
 logger = logging.getLogger(__name__)
 
 
@@ -647,3 +654,98 @@ def prepare_enriched_attempts(
     )
 
     return enriched, stages
+
+def prepare_timing_attempts(
+    datasets: DatasetBundle,
+    enriched_attempts: pd.DataFrame,
+) -> tuple[pd.DataFrame, list[PreprocessingStage]]:
+    """Generate timing and assessment position features."""
+
+    stages = []
+
+    validate_attempt_uids(enriched_attempts)
+
+    logger.info(
+        "Starting timing feature engineering"
+    )
+
+    start = perf_counter()
+
+    timed = add_timing_features(
+        enriched_attempts,
+        datasets.questions,
+    )
+
+    stages.append(
+        PreprocessingStage(
+            name="generate_timing_features",
+
+            input_rows=len(enriched_attempts),
+
+            output_rows=len(timed),
+
+            input_columns=len(
+                enriched_attempts.columns
+            ),
+
+            output_columns=len(timed.columns),
+
+            duration_seconds=round(
+                perf_counter() - start,
+                6,
+            ),
+        )
+    )
+
+    logger.info(
+        "Starting assessment position features"
+    )
+
+    start = perf_counter()
+
+    positioned = add_position_features(
+        timed
+    )
+
+    stages.append(
+        PreprocessingStage(
+            name="generate_position_features",
+
+            input_rows=len(timed),
+
+            output_rows=len(positioned),
+
+            input_columns=len(timed.columns),
+
+            output_columns=len(positioned.columns),
+
+            duration_seconds=round(
+                perf_counter() - start,
+                6,
+            ),
+        )
+    )
+
+    validate_attempt_uids(positioned)
+
+    validate_record_preservation(
+        enriched_attempts,
+        positioned,
+    )
+
+    if len(positioned.columns) != (
+        len(enriched_attempts.columns) + 9
+    ):
+
+        raise PreprocessingError(
+            "Unexpected number of timing "
+            "and position features."
+        )
+
+    logger.info(
+        "Timing features completed: %d rows, %d columns",
+        len(positioned),
+        len(positioned.columns),
+    )
+
+    return positioned, stages

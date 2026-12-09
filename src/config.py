@@ -157,3 +157,23 @@ def ensure_output_directories() -> None:
             parents=True,
             exist_ok=True,
         )
+
+# Timing intelligence thresholds
+
+FAST_TIME_RATIO_THRESHOLD = 1.0
+
+UNUSUALLY_FAST_TIME_RATIO_THRESHOLD = 0.5
+
+UNUSUALLY_SLOW_TIME_RATIO_THRESHOLD = 1.5
+
+
+# Assessment position thresholds
+
+EARLY_POSITION_THRESHOLD = 1 / 3
+
+MIDDLE_POSITION_THRESHOLD = 2 / 3
+
+
+# Timing methodology version
+
+TIMING_FEATURE_VERSION = "1.0.0"
