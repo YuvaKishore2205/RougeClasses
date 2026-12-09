@@ -40,6 +40,11 @@ from src.data.identity import (
 )
 
 
+from src.data.enrichment import enrich_attempt_context
+from src.features.response_features import (
+    add_response_and_scoring_features,
+)
+
 logger = logging.getLogger(__name__)
 
 
@@ -548,3 +553,97 @@ def prepare_attempt_identity(
     )
 
     return identified, stage
+
+
+def prepare_enriched_attempts(
+    datasets: DatasetBundle,
+    identified_attempts: pd.DataFrame,
+) -> tuple[pd.DataFrame, list[PreprocessingStage]]:
+    """Generate contextual, response and scoring features."""
+
+    stages = []
+
+    validate_attempt_uids(
+        identified_attempts
+    )
+
+    validate_record_preservation(
+        datasets.attempts,
+        identified_attempts,
+    )
+
+    logger.info(
+        "Starting contextual dataset enrichment"
+    )
+
+    start = perf_counter()
+
+    contextual = enrich_attempt_context(
+        identified_attempts,
+        datasets.students,
+        datasets.tests,
+    )
+
+    stages.append(
+        PreprocessingStage(
+            name="enrich_attempt_context",
+            input_rows=len(identified_attempts),
+            output_rows=len(contextual),
+            input_columns=len(
+                identified_attempts.columns
+            ),
+            output_columns=len(contextual.columns),
+            duration_seconds=round(
+                perf_counter() - start,
+                6,
+            ),
+        )
+    )
+
+    logger.info(
+        "Context enrichment completed: %d columns",
+        len(contextual.columns),
+    )
+
+    start = perf_counter()
+
+    enriched = add_response_and_scoring_features(
+        contextual
+    )
+
+    stages.append(
+        PreprocessingStage(
+            name="generate_response_scoring_features",
+            input_rows=len(contextual),
+            output_rows=len(enriched),
+            input_columns=len(contextual.columns),
+            output_columns=len(enriched.columns),
+            duration_seconds=round(
+                perf_counter() - start,
+                6,
+            ),
+        )
+    )
+
+    validate_attempt_uids(enriched)
+
+    validate_record_preservation(
+        identified_attempts,
+        enriched,
+    )
+
+    if len(enriched.columns) != (
+        len(identified_attempts.columns) + 11
+    ):
+
+        raise PreprocessingError(
+            "Unexpected number of enriched features."
+        )
+
+    logger.info(
+        "Enrichment completed: %d rows, %d columns",
+        len(enriched),
+        len(enriched.columns),
+    )
+
+    return enriched, stages
