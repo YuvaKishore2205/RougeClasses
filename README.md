@@ -298,3 +298,44 @@ are descriptive heuristics rather than validated
 predictions or confirmed learning diagnoses.
 
 An undefined accuracy value is not treated as zero.
+
+### Time-Confidence Intelligence
+
+- Difficulty-adjusted response timing
+- Fast-correct and slow-correct classifications
+- Fast-incorrect and slow-incorrect classifications
+- Separate skipped and unavailable timing categories
+- Timing coverage and response efficiency
+- Subject, chapter, difficulty and assessment breakdowns
+
+Run:
+
+    python -m scripts.inspect_time_confidence
+
+### Student Performance Service
+
+The student service combines:
+
+- Student profile
+- Overall and latest assessment performance
+- Academic performance breakdowns
+- Assessment history and trends
+- Academic strengths and potential learning gaps
+- Time-Confidence analysis
+- Evidence indicators and limitations
+
+Run:
+
+    python -m scripts.inspect_student_service
+
+### Performance Engine Verification
+
+Verify all students:
+
+    python -m scripts.verify_performance_engine
+
+Timing and correctness are behavioural proxies,
+not direct measurements of confidence.
+
+Performance classifications are configurable
+heuristics and do not establish confirmed error causes.
