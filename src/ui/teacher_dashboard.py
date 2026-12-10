@@ -1,6 +1,40 @@
-"""Teacher intelligence dashboard."""
+"""Complete teacher intelligence dashboard."""
 
 import streamlit as st
+
+from src.ui.service_provider import (
+    get_data_signature,
+    get_batch_service,
+    get_batch_report,
+)
+
+from src.ui.teacher_filters import (
+    render_teacher_filters,
+)
+
+from src.ui.teacher_overview import (
+    render_teacher_overview,
+)
+
+from src.ui.teacher_comparison import (
+    render_teacher_comparison,
+)
+
+from src.ui.teacher_heatmap import (
+    render_teacher_heatmap,
+)
+
+from src.ui.teacher_diagnostics import (
+    render_teacher_diagnostics,
+)
+
+from src.ui.teacher_interventions import (
+    render_teacher_interventions,
+)
+
+from src.ui.student_components import (
+    render_report_limitations,
+)
 
 
 def render_teacher_dashboard() -> None:
@@ -8,10 +42,69 @@ def render_teacher_dashboard() -> None:
     st.title("Teacher Intelligence")
 
     st.caption(
-        "Batch performance and faculty intervention insights."
+        "Understand batch performance, identify "
+        "shared learning gaps and prioritize interventions."
     )
 
-    st.info(
-        "Batch analytics and teacher visualizations "
-        "will be integrated in Steps 7.6–7.7."
+    signature = get_data_signature()
+
+    service = get_batch_service(signature)
+
+    filters = render_teacher_filters(service)
+
+    with st.spinner(
+        "Generating batch intelligence..."
+    ):
+
+        report = get_batch_report(
+            signature,
+            filters["exam_track"],
+            filters["batch_id"],
+            filters["through_test_number"],
+        )
+
+    st.divider()
+
+    batch_label = (
+        report.batch_id
+        or "All batches"
+    )
+
+    st.subheader(
+        f"{report.exam_track} — {batch_label}"
+    )
+
+    st.caption(
+        f"Through assessment "
+        f"{report.through_test_number} | "
+        f"{report.summary['students_count']} students"
+    )
+
+    tabs = st.tabs([
+        "Batch overview",
+        "Student comparison",
+        "Chapter heatmap",
+        "Error DNA & Timing",
+        "Faculty actions",
+    ])
+
+    renderers = [
+        render_teacher_overview,
+        render_teacher_comparison,
+        render_teacher_heatmap,
+        render_teacher_diagnostics,
+        render_teacher_interventions,
+    ]
+
+    for tab, renderer in zip(
+        tabs,
+        renderers,
+    ):
+
+        with tab:
+
+            renderer(report)
+
+    render_report_limitations(
+        report.limitations
     )

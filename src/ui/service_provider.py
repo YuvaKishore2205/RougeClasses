@@ -26,6 +26,10 @@ from src.intelligence.study_plan_config import (
     StudyPlanConfig,
 )
 
+from src.services.batch_service import (
+    BatchIntelligenceService,
+)
+
 
 def get_data_signature() -> tuple:
 
@@ -91,3 +95,32 @@ def clear_application_cache() -> None:
 
     st.cache_data.clear()
     st.cache_resource.clear()
+
+@st.cache_resource(show_spinner=False)
+def get_batch_service(
+    data_signature: tuple,
+) -> BatchIntelligenceService:
+
+    return BatchIntelligenceService()
+
+
+@st.cache_data(
+    show_spinner=False,
+    max_entries=32,
+)
+def get_batch_report(
+    data_signature: tuple,
+    exam_track: str,
+    batch_id: str | None,
+    through_test_number: int | None,
+):
+
+    service = get_batch_service(
+        data_signature
+    )
+
+    return service.generate_report(
+        exam_track=exam_track,
+        batch_id=batch_id,
+        through_test_number=through_test_number,
+    )
