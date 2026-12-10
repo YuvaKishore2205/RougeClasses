@@ -24,6 +24,14 @@ from src.ui.student_components import (
     render_report_limitations,
 )
 
+from src.ui.student_error_dna import (
+    render_student_error_dna,
+)
+
+from src.ui.student_time_confidence import (
+    render_student_time_confidence,
+)
+
 
 def render_student_dashboard() -> None:
 
@@ -64,14 +72,23 @@ def render_student_dashboard() -> None:
         f"Through assessment {report.through_test_number}"
     )
 
-    performance_tab, academic_tab = st.tabs(
-        ["Performance", "Academic gaps"]
-    )
+    tabs = st.tabs([
+        "Performance",
+        "Academic gaps",
+        "Error DNA",
+        "Time-Confidence",
+    ])
 
-    with performance_tab:
+    with tabs[0]:
         render_student_performance(report)
 
-    with academic_tab:
+    with tabs[1]:
         render_student_academics(report)
+
+    with tabs[2]:
+        render_student_error_dna(report)
+
+    with tabs[3]:
+        render_student_time_confidence(report)
 
     render_report_limitations(report.limitations)
