@@ -387,3 +387,22 @@ rules, confidence interpretation and limitations.
 
 Error DNA confidence scores are heuristic evidence
 scores, not calibrated probabilities.
+
+## Student Intelligence Engine
+
+The intelligence layer provides:
+
+- Question-level performance analytics
+- Subject, chapter and topic diagnostics
+- Historical assessment trends
+- Difficulty-adjusted Time-Confidence Matrix
+- Explainable Error DNA hypotheses
+- Weighted student readiness scoring
+- Top three learning priorities
+- Evidence-backed recommendations
+- Personalized 48-hour study plans
+
+### Generate intelligence reports
+
+```powershell
+python -m scripts.inspect_intelligence_service
