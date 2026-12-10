@@ -12,6 +12,10 @@ from src.ui.formatters import (
     humanize_label,
 )
 
+from src.ui.readiness_components import (
+    render_readiness_components,
+)
+
 
 def render_student_readiness(report) -> None:
 
@@ -107,24 +111,7 @@ def render_student_readiness(report) -> None:
 
     st.subheader("Readiness components")
 
-    st.dataframe(
-        pd.DataFrame({
-            "Component": [
-                "Score achievement",
-                "Accuracy",
-                "Attempt coverage",
-                "Timing efficiency",
-            ],
-            "Default weight": [
-                "45%",
-                "30%",
-                "15%",
-                "10%",
-            ],
-        }),
-        use_container_width=True,
-        hide_index=True,
-    )
+    render_readiness_components(current)
 
     with st.expander("Calculated readiness details"):
 
