@@ -243,3 +243,108 @@ h1, h2, h3, h4 {
         padding: 12px;
     }
 }
+
+/* Application layout */
+
+.block-container {
+    max-width: 1440px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background-color: #252B32;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span {
+    color: #E5E8EB;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #454D55;
+}
+
+.brand-container {
+    padding: 12px 4px 8px;
+}
+
+.brand-name {
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+}
+
+.brand-subtitle {
+    color: #AAB8B7;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    margin-top: 5px;
+}
+
+/* Sidebar navigation */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 6px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 9px 10px;
+    border-radius: 5px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #343E45;
+}
+
+[data-testid="stSidebar"] label:has(input:checked) {
+    background-color: #23645D;
+}
+
+/* Metric containers */
+
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #DFE3DE;
+    border-radius: 6px;
+    padding: 16px;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 500;
+    color: #252B32;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #626B73;
+}
+
+/* Tabs */
+
+[data-baseweb="tab-list"] {
+    gap: 20px;
+}
+
+[data-baseweb="tab"] {
+    font-weight: 500;
+    padding-bottom: 12px;
+}
+
+/* Tables */
+
+[data-testid="stDataFrame"] {
+    border-radius: 6px;
+}
+
+/* Buttons */
+
+.stButton > button,
+.stDownloadButton > button {
+    border-radius: 5px;
+    font-weight: 500;
+}

@@ -1,331 +1,106 @@
-"""RougeClasses Student Performance Intelligence Engine.
+"""RougeClasses Intelligence application entry point."""
 
-Phase 1: Application and environment smoke test.
-"""
-
-from pathlib import Path
-
-import pandas as pd
-import plotly.express as px
 import streamlit as st
 
+from src.config import APP_NAME
+
 from src.ui.styling import apply_styles
-from src.ui.theme import COLORS, FONTS
+
+from src.ui.state import initialize_state
+
+from src.ui.navigation import render_navigation
+
+from src.ui.overview import render_overview
+
+from src.ui.student_dashboard import (
+    render_student_dashboard,
+)
+
+from src.ui.teacher_dashboard import (
+    render_teacher_dashboard,
+)
 
 from src.ui.data_quality import render_data_quality
 
-from src.services.data_quality_service import DataQualityService
+from src.ui.methodology import render_methodology
 
-# --------------------------------------------------
-# Application configuration
-# --------------------------------------------------
+from src.ui.service_provider import get_quality_service
+
+from src.data.processed_store import ProcessedDataError
+
 
 st.set_page_config(
-    page_title="RougeClasses Intelligence",
+    page_title=APP_NAME,
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-apply_styles()
 
-BASE_DIR = Path(__file__).resolve().parent
-RAW_DATA_DIR = BASE_DIR / "data" / "raw"
+def main() -> None:
 
-REQUIRED_FILES = [
-    "students.csv",
-    "tests.csv",
-    "questions.csv",
-    "attempts.csv",
-]
+    initialize_state()
 
+    apply_styles()
 
-# --------------------------------------------------
-# Dataset inspection
-# --------------------------------------------------
+    page = render_navigation()
 
+    if page == "Data Quality":
 
-@st.cache_data(show_spinner=False)
-def inspect_datasets(
-    directory: str,
-    file_signatures: tuple,
-) -> pd.DataFrame:
-    """Inspect available CSV files without modifying them."""
+        render_data_quality()
 
-    records = []
+        return
 
-    for filename in REQUIRED_FILES:
-        file_path = Path(directory) / filename
+    if page == "Methodology":
 
-        record = {
-            "Dataset": filename,
-            "Rows": None,
-            "Columns": None,
-            "Status": "Missing",
-        }
+        render_methodology()
 
-        if file_path.exists():
-            try:
-                dataframe = pd.read_csv(file_path)
-
-                record.update(
-                    {
-                        "Rows": len(dataframe),
-                        "Columns": len(dataframe.columns),
-                        "Status": "Available",
-                    }
-                )
-
-            except (
-                pd.errors.ParserError,
-                pd.errors.EmptyDataError,
-                UnicodeDecodeError,
-                OSError,
-            ):
-                record["Status"] = "Unreadable"
-
-        records.append(record)
-
-    return pd.DataFrame(records)
-
-
-# Include file metadata in the cache key so changed
-# datasets trigger a fresh inspection.
-
-file_signatures = tuple(
-    (
-        filename,
-        (RAW_DATA_DIR / filename).stat().st_mtime_ns,
-        (RAW_DATA_DIR / filename).stat().st_size,
-    )
-    if (RAW_DATA_DIR / filename).exists()
-    else (filename, None, None)
-    for filename in REQUIRED_FILES
-)
-
-inventory = inspect_datasets(
-    str(RAW_DATA_DIR),
-    file_signatures,
-)
-
-
-# --------------------------------------------------
-# Sidebar navigation
-# --------------------------------------------------
-
-with st.sidebar:
-    st.markdown(
-        """
-        <div style="padding: 12px 0 20px 0;">
-            <h2 style="color: #F7F7F2; margin: 0;">
-                RougeClasses
-            </h2>
-            <p style="color: #B8C0C5; font-size: 13px;">
-                Academic Intelligence Workspace
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    st.markdown("### Workspace")
-
-    page = st.radio(
-        "Navigation",
-        [
-            "Overview",
-            "Student Intelligence",
-            "Teacher Intelligence",
-            "Data Quality",
-            "Methodology",
-        ],
-        label_visibility="collapsed",
-    )
-
-    st.divider()
-
-    st.caption("Development version 0.1.0")
-    st.caption("Phase 2 · Data foundation")
-
-
-# --------------------------------------------------
-# Overview
-# --------------------------------------------------
-
-if page == "Overview":
-    st.title("Intelligence Overview")
-
-    st.caption(
-        "Student performance analysis and evidence-backed academic interventions."
-    )
-
-    st.info(
-        "Development mode: environment smoke test. "
-        "Diagnostic intelligence is not implemented yet."
-    )
-
-    available = inventory[inventory["Status"] == "Available"]
-
-    counts = available.set_index("Dataset")["Rows"]
-
-    col1, col2, col3, col4 = st.columns(4)
-
-    metrics = [
-        ("Students", "students.csv"),
-        ("Test sessions", "tests.csv"),
-        ("Question records", "questions.csv"),
-        ("Attempt records", "attempts.csv"),
-    ]
-
-    for column, (label, filename) in zip(
-        [col1, col2, col3, col4],
-        metrics,
-    ):
-        count = counts.get(filename)
-
-        value = f"{int(count):,}" if pd.notna(count) else "Unavailable"
-
-        column.metric(label, value)
-
-    st.subheader("Dataset inventory")
-
-    st.dataframe(
-        inventory,
-        use_container_width=True,
-        hide_index=True,
-    )
-
-    if len(available) == len(REQUIRED_FILES):
-        st.success("All four datasets are readable.")
-    else:
-        st.warning("Some datasets are missing or unreadable.")
-
-    st.subheader("Development status")
-
-    st.progress(
-        1 / 11,
-        text="Phase 1 of 11 — Environment setup",
-    )
-
-
-# --------------------------------------------------
-# Student Intelligence
-# --------------------------------------------------
-
-
-elif page == "Student Intelligence":
-
-    st.title("Student Intelligence")
+        return
 
     eligibility = (
-        DataQualityService()
+        get_quality_service()
         .get_analytics_eligibility()
     )
 
     if not eligibility["can_proceed"]:
 
         st.error(
-            "Student analytics unavailable: "
-            + eligibility["reason"]
+            "Analytics are currently unavailable."
         )
+
+        st.write(eligibility["reason"])
 
         st.info(
-            "Visit the Data Quality workspace "
-            "and run validation."
+            "Visit the Data Quality page to investigate."
         )
 
-    else:
+        return
 
-        st.info(
-            "Data foundation validated. "
-            "Student Intelligence will be implemented "
-            "in upcoming phases."
-        )
+    try:
 
+        if page == "Overview":
 
-elif page == "Teacher Intelligence":
+            render_overview()
 
-    st.title("Teacher Intelligence")
+        elif page == "Student Intelligence":
 
-    eligibility = (
-        DataQualityService()
-        .get_analytics_eligibility()
-    )
+            render_student_dashboard()
 
-    if not eligibility["can_proceed"]:
+        elif page == "Teacher Intelligence":
 
-        st.error(
-            "Teacher analytics unavailable: "
-            + eligibility["reason"]
-        )
+            render_teacher_dashboard()
 
-        st.info(
-            "Visit the Data Quality workspace "
-            "and run validation."
-        )
+    except ProcessedDataError as error:
 
-    else:
+        st.error("Processed assessment data is unavailable.")
 
-        st.info(
-            "Data foundation validated. "
-            "Teacher Intelligence will be implemented "
-            "in upcoming phases."
+        st.write(str(error))
+
+        st.code(
+            "python -m scripts.prepare_data",
+            language="powershell",
         )
 
 
-
-# --------------------------------------------------
-# Data Quality
-# --------------------------------------------------
-
-elif page == "Data Quality":
-   render_data_quality()
-
-
-# --------------------------------------------------
-# Methodology
-# --------------------------------------------------
-
-elif page == "Methodology":
-    st.title("Methodology")
-
-    st.markdown(
-        """
-        RougeClasses is an explainable academic
-        intelligence prototype.
-
-        ### Planned analytical components
-
-        - Data validation and preprocessing
-        - Student performance analytics
-        - Time-confidence analysis
-        - Error DNA classification
-        - Readiness assessment
-        - Evidence-backed recommendations
-        - Teacher and batch intelligence
-
-        ### Analytical principles
-
-        - Preserve original assessment data.
-        - Distinguish facts from hypotheses.
-        - Avoid unsupported diagnostic claims.
-        - Document assumptions and limitations.
-        - Generate transparent recommendations.
-
-        ### Current status
-
-        The development environment is being verified.
-        No diagnostic models have been implemented.
-        """
-    )
-
-
-# --------------------------------------------------
-# Footer
-# --------------------------------------------------
-
-st.divider()
-
-st.caption(
-    "RougeClasses Intelligence · Synthetic assessment data · Development prototype"
-)
+if __name__ == "__main__":
+    main()
