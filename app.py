@@ -28,6 +28,8 @@ from src.ui.service_provider import get_quality_service
 
 from src.data.processed_store import ProcessedDataError
 
+from src.ui.error_handling import render_safely
+
 
 st.set_page_config(
     page_title=APP_NAME,
@@ -84,11 +86,11 @@ def main() -> None:
 
         elif page == "Student Intelligence":
 
-            render_student_dashboard()
+           render_safely(render_student_dashboard)
 
         elif page == "Teacher Intelligence":
 
-            render_teacher_dashboard()
+            render_safely(render_teacher_dashboard)
 
     except ProcessedDataError as error:
 
