@@ -4,19 +4,15 @@
 from pathlib import Path
 
 
-# ==================================================
 # APPLICATION CONFIGURATION
-# ==================================================
 
 APP_NAME = "RougeClasses Intelligence"
-APP_VERSION = "0.9.0"
+APP_VERSION = "1.0.0"
 
 RANDOM_SEED = 42
 
 
-# ==================================================
 # PROJECT PATHS
-# ==================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -36,9 +32,7 @@ EDA_CHARTS_DIR = SAMPLE_OUTPUTS_DIR / "eda_charts"
 SCREENSHOTS_DIR = SAMPLE_OUTPUTS_DIR / "screenshots"
 
 
-# ==================================================
 # DATASET CONFIGURATION
-# ==================================================
 
 DATASET_FILES = {
     "students": RAW_DATA_DIR / "students.csv",
@@ -57,9 +51,7 @@ EXPECTED_DATASET_SHAPES = {
 }
 
 
-# ==================================================
 # ASSESSMENT CONFIGURATION
-# ==================================================
 
 EXAM_TRACKS = ("JEE", "NEET")
 
@@ -95,18 +87,14 @@ EXPECTED_SUBJECTS_BY_TRACK = {
 }
 
 
-# ==================================================
 # SCORING CONFIGURATION
-# ==================================================
 
 CORRECT_MARKS = 4
 INCORRECT_MARKS = -1
 SKIPPED_MARKS = 0
 
 
-# ==================================================
 # EXPECTED TIME CONFIGURATION
-# ==================================================
 
 # Reference values observed during Phase 0 inspection.
 # These will be verified against questions.csv before
@@ -119,9 +107,7 @@ REFERENCE_EXPECTED_TIME_SECONDS = {
 }
 
 
-# ==================================================
 # DATA VALIDATION CONFIGURATION
-# ==================================================
 
 ATTEMPT_COMPOSITE_KEY = (
     "test_id",
@@ -137,9 +123,7 @@ ENRICHED_ATTEMPTS_PATH = (
 )
 
 
-# ==================================================
 # DIRECTORY UTILITIES
-# ==================================================
 
 def ensure_output_directories() -> None:
     """Create directories required for generated outputs."""

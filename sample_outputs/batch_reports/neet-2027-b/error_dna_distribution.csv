@@ -1,0 +1,8 @@
+error_category,label,count,percentage_of_errors,percentage_of_classified,incorrect_count,skipped_count,marks_lost,mean_evidence_score,category_supported,requires_additional_data
+conceptual_gap,Conceptual Gap,850,24.68777229160616,87.35868448098664,850,0,4250.0,0.7650000000000001,True,False
+procedural_slip,Procedural Slip,39,1.1327330816148709,4.008221993833504,39,0,195.0,0.8474358974358975,True,False
+time_pressure,Time Pressure,77,2.2364217252396164,7.913669064748201,62,15,370.0,0.6935064935064935,True,False
+careless_misread,Careless / Misread,7,0.20331106593087425,0.7194244604316548,7,0,35.0,0.8428571428571427,True,False
+trick_pattern_blindness,Trick / Pattern Blindness,0,0.0,,0,0,0.0,,False,True
+prerequisite_missing,Prerequisite Missing,0,0.0,,0,0,0.0,,False,True
+insufficient_evidence,Insufficient Evidence,2470,71.73976183560849,,2070,400,11950.0,,False,False

@@ -1,0 +1,22 @@
+configuration,error_category,label,count,percentage_of_errors,percentage_of_classified,incorrect_count,skipped_count,marks_lost,mean_evidence_score,category_supported,requires_additional_data
+balanced,conceptual_gap,Conceptual Gap,3550,26.1934627019848,84.18306853213184,3550,0,17750.0,0.7684084507042255,True,False
+balanced,procedural_slip,Procedural Slip,138,1.0182247472884232,3.272468579558928,138,0,690.0,0.881159420289855,True,False
+balanced,time_pressure,Time Pressure,502,3.703976979266583,11.90419729665639,416,86,2424.0,0.6955179282868527,True,False
+balanced,careless_misread,Careless / Misread,27,0.19921788533903934,0.6402655916528338,27,0,135.0,0.8796296296296297,True,False
+balanced,trick_pattern_blindness,Trick / Pattern Blindness,0,0.0,,0,0,0.0,,False,True
+balanced,prerequisite_missing,Prerequisite Missing,0,0.0,,0,0,0.0,,False,True
+balanced,insufficient_evidence,Insufficient Evidence,9336,68.88511768612116,,7761,1575,45105.0,,False,False
+conservative,conceptual_gap,Conceptual Gap,961,7.090681030030252,95.52683896620279,961,0,4805.0,0.8301248699271594,True,False
+conservative,procedural_slip,Procedural Slip,24,0.17708256474581274,2.3856858846918487,24,0,120.0,0.9104166666666668,True,False
+conservative,time_pressure,Time Pressure,16,0.11805504316387515,1.5904572564612325,5,11,69.0,0.85,True,False
+conservative,careless_misread,Careless / Misread,5,0.03689220098871099,0.4970178926441352,5,0,25.0,0.9199999999999999,True,False
+conservative,trick_pattern_blindness,Trick / Pattern Blindness,0,0.0,,0,0,0.0,,False,True
+conservative,prerequisite_missing,Prerequisite Missing,0,0.0,,0,0,0.0,,False,True
+conservative,insufficient_evidence,Insufficient Evidence,12547,92.57728916107135,,10897,1650,61085.0,,False,False
+permissive,conceptual_gap,Conceptual Gap,4817,35.54194643252416,77.65597291633081,4817,0,24085.0,0.7719950176458377,True,False
+permissive,procedural_slip,Procedural Slip,268,1.977421972994909,4.320490085442528,268,0,1340.0,0.8671641791044777,True,False
+permissive,time_pressure,Time Pressure,1069,7.88755257138641,17.233596646783813,848,221,5124.0,0.7088868101029,True,False
+permissive,careless_misread,Careless / Misread,49,0.3615435696893677,0.7899403514428502,49,0,245.0,0.8367346938775511,True,False
+permissive,trick_pattern_blindness,Trick / Pattern Blindness,0,0.0,,0,0,0.0,,False,True
+permissive,prerequisite_missing,Prerequisite Missing,0,0.0,,0,0,0.0,,False,True
+permissive,insufficient_evidence,Insufficient Evidence,7350,54.23153545340516,,5910,1440,35310.0,,False,False

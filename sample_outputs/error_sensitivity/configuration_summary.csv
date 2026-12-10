@@ -1,0 +1,4 @@
+configuration,total_questions,total_errors,incorrect,skipped,classified_errors,insufficient_evidence,classification_coverage,high_confidence_errors,moderate_confidence_errors,low_confidence_errors,competing_hypotheses,dominant_categories,total_marks_lost,classified_marks_lost
+balanced,22500,13553,11892,1661,4217,9336,31.114882313878844,728,1872,1617,111,['conceptual_gap'],66104.0,20999.0
+conservative,22500,13553,11892,1661,1006,12547,7.4227108389286505,246,760,0,4,['conceptual_gap'],66104.0,5019.0
+permissive,22500,13553,11892,1661,6203,7350,45.76846454659485,1165,2687,2351,264,['conceptual_gap'],66104.0,30794.0

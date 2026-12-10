@@ -1,0 +1,4 @@
+configuration,total_errors,unchanged,changed,agreement_percentage,changed_percentage
+balanced,13553,13553,0,100.0,0.0
+conservative,13553,10330,3223,76.2192872426769,23.7807127573231
+permissive,13553,11277,2276,83.20667010993876,16.79332989006124

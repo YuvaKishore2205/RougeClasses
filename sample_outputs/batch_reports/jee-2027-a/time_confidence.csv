@@ -1,0 +1,7 @@
+quadrant,label,count,percentage_of_questions,percentage_of_attempted,percentage_of_timed_attempts,mean_time_seconds,median_time_ratio,marks_lost,interpretation
+fast_correct,Fast + Correct,1364,23.316239316239315,25.119705340699817,25.119705340699817,49.04032258064516,0.72,0.0,Correct response within the expected time.
+slow_correct,Slow + Correct,911,15.572649572649572,16.777163904235728,16.777163904235728,93.19319429198683,1.2444444444444445,0.0,Correct response exceeding the expected time. Speed improvement may be useful.
+fast_incorrect,Fast + Incorrect,1677,28.666666666666668,30.883977900552484,30.883977900552484,53.50268336314848,0.7090909090909091,8385.0,Incorrect response within the expected time. Rushing or misunderstanding may be possible.
+slow_incorrect,Slow + Incorrect,1478,25.264957264957268,27.219152854511968,27.219152854511968,107.59539918809202,1.2809090909090908,7390.0,Incorrect response exceeding the expected time. Conceptual or procedural difficulty may be possible.
+skipped,Skipped,420,7.179487179487179,,,87.97619047619048,,1680.0,No answer was submitted. The reason for skipping is unknown.
+timing_unavailable,Timing Unavailable,0,0.0,0.0,,,,0.0,Insufficient valid timing information.

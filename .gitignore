@@ -1,5 +1,6 @@
-
+# ==================================================
 # Python virtual environments
+# ==================================================
 .venv/
 venv/
 env/
@@ -16,43 +17,81 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .coverage
+.coverage.*
 htmlcov/
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
+# ==================================================
 # Environment variables and secrets
+# ==================================================
 .env
 .env.*
 !.env.example
 .streamlit/secrets.toml
 
+# ==================================================
 # Original assessment dataset
+# ==================================================
 data/raw/*
+!data/raw/.gitkeep
 
 # Generated datasets
 data/processed/*
+!data/processed/.gitkeep
 
+# ==================================================
 # Original assessment documents
+# ==================================================
 docs/ORIGINAL_ASSIGNMENT.md
 docs/ORIGINAL_DATA_DICTIONARY.md
 docs/ORIGINAL_README.md
 
-# Generated reports and visualizations
-sample_outputs/student_reports/*
-sample_outputs/batch_reports/*
-sample_outputs/eda_charts/*
-sample_outputs/screenshots/*
+# Generated documentation
+docs/EDA_REPORT.md
+docs/DATA_QUALITY_REPORT.md
+docs/TESTING_REPORT.md
+docs/PREPROCESSING_REPORT.md
+docs/ERROR_DNA_SENSITIVITY_REPORT.md
+docs/ERROR_DNA_VERIFICATION_REPORT.md
 
+# ==================================================
+# Generated reports and visualizations
+# ==================================================
+sample_outputs/*
+!sample_outputs/**/
+!sample_outputs/**/.gitkeep
+
+# ==================================================
+# Design and development references
+# ==================================================
+ui-ux/
+ui_ux/
+
+# ==================================================
 # Logs and temporary files
+# ==================================================
 *.log
 *.tmp
 *.bak
 
-# Archive files
+# ==================================================
+# Archives and release packages
+# ==================================================
 *.zip
+*.7z
+*.rar
+release/
+releases/
 
+# Build artifacts
+build/
+dist/
+
+# ==================================================
 # IDE settings
+# ==================================================
 .vscode/
 .idea/
 
@@ -61,26 +100,7 @@ sample_outputs/screenshots/*
 Thumbs.db
 desktop.ini
 
-# Build artifacts
-build/
-dist/
-
+# ==================================================
 # Preserve directory placeholders
+# ==================================================
 !.gitkeep
-
-# Generated EDA report containing assessment results
-docs/EDA_REPORT.md
-
-# Generated data quality documentation
-docs/DATA_QUALITY_REPORT.md
-
-# Generated testing documentation
-docs/TESTING_REPORT.md
-
-# Generated preprocessing documentation
-docs/PREPROCESSING_REPORT.md
-
-# Generated Error DNA reports and outputs
-docs/ERROR_DNA_SENSITIVITY_REPORT.md
-docs/ERROR_DNA_VERIFICATION_REPORT.md
-sample_outputs/error_sensitivity/

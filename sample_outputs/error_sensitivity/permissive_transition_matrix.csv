@@ -1,0 +1,8 @@
+error_category_baseline,conceptual_gap,procedural_slip,time_pressure,careless_misread,trick_pattern_blindness,prerequisite_missing,insufficient_evidence
+conceptual_gap,3459,0,3,0,0,0,88
+procedural_slip,0,130,1,0,0,0,7
+time_pressure,59,1,424,0,0,0,18
+careless_misread,0,0,0,27,0,0,0
+trick_pattern_blindness,0,0,0,0,0,0,0
+prerequisite_missing,0,0,0,0,0,0,0
+insufficient_evidence,1299,137,641,22,0,0,7237
