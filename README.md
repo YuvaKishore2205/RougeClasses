@@ -264,3 +264,37 @@ response counts rather than averaging percentages.
 
 Evidence thresholds are configurable heuristics
 and do not represent validated learning diagnoses.
+
+### Assessment Trend Intelligence
+
+- Assessment-wise performance history
+- First-to-latest performance changes
+- Linear regression slope
+- Recent performance comparison
+- Performance variability
+- Subject-level trends
+- Historical assessment cutoffs
+
+Run:
+
+    python -m scripts.inspect_trends
+
+### Academic Strength and Weakness Intelligence
+
+- Evidence-backed academic classification
+- Configurable performance thresholds
+- Strength identification
+- Potential learning-gap identification
+- Marks-loss-based remediation priorities
+- Insufficient-evidence handling
+- Transparent diagnostic explanations
+
+Run:
+
+    python -m scripts.inspect_strength_weakness
+
+Trend classifications and diagnostic thresholds
+are descriptive heuristics rather than validated
+predictions or confirmed learning diagnoses.
+
+An undefined accuracy value is not treated as zero.
