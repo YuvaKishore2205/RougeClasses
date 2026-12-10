@@ -36,6 +36,10 @@ from src.ui.student_components import (
     render_report_limitations,
 )
 
+from src.ui.report_downloads import (
+    render_batch_downloads,
+)
+
 
 def render_teacher_dashboard() -> None:
 
@@ -104,6 +108,10 @@ def render_teacher_dashboard() -> None:
         with tab:
 
             renderer(report)
+
+    st.divider()
+
+    render_batch_downloads(report)
 
     render_report_limitations(
         report.limitations

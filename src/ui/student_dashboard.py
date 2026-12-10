@@ -46,6 +46,10 @@ from src.ui.formatters import (
     format_score,
 )
 
+from src.ui.report_downloads import (
+    render_student_downloads,
+)
+
 
 def render_student_dashboard() -> None:
 
@@ -146,6 +150,10 @@ def render_student_dashboard() -> None:
         with tab:
 
             renderer(report)
+
+    st.divider()
+
+    render_student_downloads(report)
 
     render_report_limitations(
         report.limitations
