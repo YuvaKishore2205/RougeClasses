@@ -95,7 +95,6 @@ def render_student_academics(report) -> None:
     dataframe = (
         performance.academic_breakdown[level]
     )
-    st.write(list(performance.diagnostics.keys()))
 
     diagnostics = performance.diagnostics[level]
 

@@ -2,6 +2,8 @@
 
 import streamlit as st
 
+from src.ui.components import card_header
+
 from src.ui.student_components import (
     render_performance_metrics,
     render_response_metrics,
@@ -45,27 +47,29 @@ def render_student_performance(report) -> None:
 
     with left:
 
-        st.markdown("**Assessment trends**")
+        with st.container(border=True):
+            card_header("Assessment trends")
 
-        st.plotly_chart(
-            assessment_trend_chart(
-                performance.assessment_history
-            ),
-            use_container_width=True,
-            key="student_assessment_trends",
-        )
+            st.plotly_chart(
+                assessment_trend_chart(
+                    performance.assessment_history
+                ),
+                use_container_width=True,
+                key="student_assessment_trends",
+            )
 
     with right:
 
-        st.markdown("**Response distribution**")
+        with st.container(border=True):
+            card_header("Response distribution")
 
-        st.plotly_chart(
-            response_distribution_chart(
-                performance.overall_performance
-            ),
-            use_container_width=True,
-            key="student_response_distribution",
-        )
+            st.plotly_chart(
+                response_distribution_chart(
+                    performance.overall_performance
+                ),
+                use_container_width=True,
+                key="student_response_distribution",
+            )
 
     st.subheader("Trend interpretation")
 

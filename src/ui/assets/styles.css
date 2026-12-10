@@ -1,9 +1,9 @@
-
 /* ==========================================
-   RougeClasses — Academic Design System
+   RougeClasses — Human-Crafted Design System
    ========================================== */
 
 :root {
+    /* Preserved Brand Palette */
     --graphite: #252B32;
     --deep-teal: #23645D;
     --warm-white: #F7F7F2;
@@ -11,18 +11,31 @@
     --ochre: #BD8B36;
     --muted-red: #B54C4C;
 
+    /* Surfaces & Borders */
     --surface: #FFFFFF;
+    --surface-subtle: #F2F5F3;
     --border: #DFE3DE;
+    --border-subtle: #ECEFEA;
     --text-secondary: #626B73;
 
+    /* Supporting Tints */
+    --primary-tint: #EBF3F1;
+    --success-tint: #EEF5F0;
+    --warning-tint: #FDF6EA;
+    --error-tint: #FAEDED;
+
+    /* Typography */
     --font-primary: "IBM Plex Sans", Arial, sans-serif;
     --font-numeric: "IBM Plex Mono", monospace;
 
+    /* Scale (4px / 8px) */
     --radius-sm: 4px;
-    --radius-md: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --shadow-card: 0 1px 2px rgba(37, 43, 50, 0.04);
 }
 
-/* Application workspace */
+/* Application Workspace */
 
 .stApp {
     background-color: var(--warm-white);
@@ -33,78 +46,446 @@
 .stMarkdown,
 .stButton,
 .stTextInput,
-.stSelectbox {
+.stSelectbox,
+.stRadio {
     font-family: var(--font-primary);
 }
-
-/* Main content */
 
 .block-container {
     max-width: 1440px;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+    padding-top: 3rem !important;
+    padding-bottom: 3rem;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
 }
 
-/* Navigation */
-
-[data-testid="stSidebar"] {
-    background-color: var(--graphite);
-}
-
-[data-testid="stSidebar"] .stMarkdown,
-[data-testid="stSidebar"] label {
-    color: var(--warm-white);
-}
-
-/* Typography */
+/* Typography Hierarchy */
 
 h1, h2, h3, h4 {
     font-family: var(--font-primary);
+    color: var(--graphite);
     font-weight: 600;
     letter-spacing: -0.02em;
 }
 
-/* Numerical metrics */
-
-[data-testid="stMetricValue"] {
-    font-family: var(--font-numeric);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
+h1 {
+    font-size: 1.625rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 0.25rem !important;
 }
+
+h2 {
+    font-size: 1.1875rem !important;
+    line-height: 1.35 !important;
+}
+
+h3 {
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+}
+
+/* Light Sidebar Navigation (Reference-Aligned) */
+
+[data-testid="stSidebar"] {
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.25rem;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span {
+    color: var(--graphite);
+}
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+    background-color: var(--deep-teal);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    color: var(--graphite);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.rc-nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    padding: 8px 8px 4px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 4px;
+    width: 100%;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    width: 100% !important;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background-color: var(--surface-subtle);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label p {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--graphite);
+    margin: 0;
+}
+
+[data-testid="stSidebar"] label:has(input:checked) {
+    background-color: var(--deep-teal);
+}
+
+[data-testid="stSidebar"] label:has(input:checked):hover {
+    background-color: var(--deep-teal);
+}
+
+[data-testid="stSidebar"] label:has(input:checked) p,
+[data-testid="stSidebar"] label:has(input:checked) span {
+    color: #FFFFFF !important;
+    font-weight: 500;
+}
+
+/* Hide radio circle dot in sidebar nav for clean menu appearance */
+[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {
+    display: none;
+}
+
+.rc-sidebar-footer {
+    margin-top: 24px;
+    padding: 12px 10px;
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+}
+
+.rc-sidebar-footer-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--graphite);
+    margin-bottom: 2px;
+}
+
+.rc-sidebar-footer-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Page Header (Reference-Aligned) */
+
+.rc-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.rc-page-header-main {
+    min-width: 240px;
+}
+
+.rc-page-title {
+    font-family: var(--font-primary);
+    font-size: 28px !important;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--graphite);
+    margin: 0;
+}
+
+.rc-page-subtitle {
+    font-family: var(--font-primary);
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin-top: 4px;
+}
+
+.rc-context-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rc-context-pill {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 7px 12px;
+    box-shadow: var(--shadow-card);
+}
+
+.rc-context-pill-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.2;
+}
+
+.rc-context-pill-value {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--graphite);
+    line-height: 1.3;
+    margin-top: 1px;
+}
+
+/* Section Headers */
+
+.rc-section-header {
+    margin: 20px 0 12px;
+}
+
+.rc-section-title {
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--graphite);
+    margin: 0;
+}
+
+.rc-section-subtitle {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+/* KPI Metric Cards (Reference-Aligned) */
+
+.rc-metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+    min-height: 144px;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.rc-metric-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.rc-metric-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+    background-color: var(--deep-teal);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rc-metric-icon svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rc-delta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-numeric);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.rc-delta-positive {
+    background-color: var(--success-tint);
+    color: var(--sage-green);
+}
+
+.rc-delta-negative {
+    background-color: var(--error-tint);
+    color: var(--muted-red);
+}
+
+.rc-delta-warning {
+    background-color: var(--warning-tint);
+    color: var(--ochre);
+}
+
+.rc-delta-neutral {
+    background-color: var(--surface-subtle);
+    color: var(--text-secondary);
+}
+
+.rc-metric-label {
+    font-family: var(--font-primary);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+.rc-metric-value {
+    font-family: var(--font-numeric);
+    font-size: clamp(18px, 1.65vw, 24px);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    color: var(--graphite);
+    margin-top: 4px;
+    white-space: nowrap;
+}
+
+.rc-metric-description {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    margin-top: 6px;
+}
+
+/* Native st.metric fallback styling */
 
 [data-testid="stMetric"] {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 16px;
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
 }
 
-/* Buttons */
+[data-testid="stMetricValue"] {
+    font-family: var(--font-numeric);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--graphite);
+}
 
-.stButton button,
-.stDownloadButton button {
-    border-radius: var(--radius-sm);
-    font-family: var(--font-primary);
+[data-testid="stMetricLabel"] {
+    color: var(--text-secondary);
+    font-size: 12.5px;
     font-weight: 500;
 }
 
-.stButton button[kind="primary"] {
-    background-color: var(--deep-teal);
-    color: #FFFFFF;
-    border: 1px solid var(--deep-teal);
+/* Bordered Containers & Analytical Cards */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: var(--radius-lg) !important;
 }
 
-/* Analytical cards */
+.rc-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
 
-.analytics-card {
+.rc-card-title {
+    font-family: var(--font-primary);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--graphite);
+    margin: 0;
+}
+
+.rc-card-meta {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--deep-teal);
+}
+
+/* Status Banners */
+
+.rc-status-banner {
     background: var(--surface);
     border: 1px solid var(--border);
+    border-left: 4px solid var(--deep-teal);
     border-radius: var(--radius-md);
-    padding: 16px;
-    margin-bottom: 16px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    box-shadow: var(--shadow-card);
 }
 
-/* Semantic indicators */
+.rc-status-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rc-status-description {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* Semantic Text Classes */
 
 .status-improving {
     color: var(--sage-green);
@@ -128,223 +509,88 @@ h1, h2, h3, h4 {
     font-size: 0.875rem;
 }
 
-
-/* =========================================
-   RougeClasses reusable analytics components
-   ========================================= */
-
-.rc-eyebrow {
-    font-family: "IBM Plex Sans", Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    color: #626B73;
-    margin-bottom: 8px;
-}
-
-.rc-metric-card {
-    background: #FFFFFF;
-    border: 1px solid #DFE3DE;
-    border-radius: 6px;
-    padding: 16px;
-    min-height: 118px;
-    box-sizing: border-box;
-}
-
-.rc-metric-label {
-    font-family: "IBM Plex Sans", Arial, sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    color: #626B73;
-}
-
-.rc-metric-value {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: clamp(22px, 2.4vw, 32px);
-    font-weight: 400;
-    line-height: 1.3;
-    color: #252B32;
-    margin-top: 8px;
-    overflow-wrap: anywhere;
-}
-
-.rc-metric-description {
-    font-size: 11px;
-    line-height: 1.5;
-    color: #626B73;
-    margin-top: 6px;
-}
-
-.rc-status-banner {
-    background: #FFFFFF;
-    border: 1px solid #DFE3DE;
-    border-left: 4px solid #23645D;
-    border-radius: 4px;
-    padding: 16px;
-    margin: 12px 0;
-}
-
-.rc-status-title {
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.rc-status-description {
-    font-size: 13px;
-    line-height: 1.6;
-    color: #626B73;
-    margin-top: 6px;
-}
-
-/* Analytical tables */
-
-[data-testid="stDataFrame"] {
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-/* Workspace tabs */
+/* Workspace Tabs */
 
 .stTabs [data-baseweb="tab-list"] {
-    gap: 20px;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
 }
 
 .stTabs [data-baseweb="tab"] {
-    font-family: "IBM Plex Sans", Arial, sans-serif;
-    font-size: 13px;
+    font-family: var(--font-primary);
+    font-size: 13.5px;
     font-weight: 500;
+    color: var(--text-secondary);
+    padding: 10px 14px;
 }
 
 .stTabs [aria-selected="true"] {
-    color: #23645D;
-}
-
-/* Expandable analytical details */
-
-[data-testid="stExpander"] {
-    border-radius: 4px;
-}
-
-/* Mobile layout */
-
-@media screen and (max-width: 768px) {
-
-    .rc-metric-card {
-        min-height: 105px;
-        padding: 12px;
-    }
-
-    .rc-metric-value {
-        font-size: 24px;
-    }
-
-    .rc-status-banner {
-        padding: 12px;
-    }
-}
-
-/* Application layout */
-
-.block-container {
-    max-width: 1440px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-}
-
-/* Sidebar */
-
-[data-testid="stSidebar"] {
-    background-color: #252B32;
-}
-
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] label,
-[data-testid="stSidebar"] span {
-    color: #E5E8EB;
-}
-
-[data-testid="stSidebar"] hr {
-    border-color: #454D55;
-}
-
-.brand-container {
-    padding: 12px 4px 8px;
-}
-
-.brand-name {
-    color: #FFFFFF;
-    font-size: 23px;
+    color: var(--deep-teal) !important;
     font-weight: 600;
-    letter-spacing: -0.6px;
-}
-
-.brand-subtitle {
-    color: #AAB8B7;
-    font-size: 10px;
-    letter-spacing: 2.5px;
-    margin-top: 5px;
-}
-
-/* Sidebar navigation */
-
-[data-testid="stSidebar"] [role="radiogroup"] {
-    gap: 6px;
-}
-
-[data-testid="stSidebar"] [role="radiogroup"] label {
-    padding: 9px 10px;
-    border-radius: 5px;
-}
-
-[data-testid="stSidebar"] [role="radiogroup"] label:hover {
-    background: #343E45;
-}
-
-[data-testid="stSidebar"] label:has(input:checked) {
-    background-color: #23645D;
-}
-
-/* Metric containers */
-
-[data-testid="stMetric"] {
-    background-color: #FFFFFF;
-    border: 1px solid #DFE3DE;
-    border-radius: 6px;
-    padding: 16px;
-}
-
-[data-testid="stMetricValue"] {
-    font-family: "IBM Plex Mono", monospace;
-    font-weight: 500;
-    color: #252B32;
-}
-
-[data-testid="stMetricLabel"] {
-    color: #626B73;
-}
-
-/* Tabs */
-
-[data-baseweb="tab-list"] {
-    gap: 20px;
-}
-
-[data-baseweb="tab"] {
-    font-weight: 500;
-    padding-bottom: 12px;
-}
-
-/* Tables */
-
-[data-testid="stDataFrame"] {
-    border-radius: 6px;
 }
 
 /* Buttons */
 
 .stButton > button,
 .stDownloadButton > button {
-    border-radius: 5px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-primary);
     font-weight: 500;
+    font-size: 13.5px;
+    border: 1px solid var(--border);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.stButton > button[kind="primary"] {
+    background-color: var(--deep-teal);
+    color: #FFFFFF;
+    border: 1px solid var(--deep-teal);
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: #1C524C;
+    border-color: #1C524C;
+}
+
+/* Tables & Expanders */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--surface);
+}
+
+[data-testid="stExpander"] {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+/* Responsive Mobile Layout */
+
+@media screen and (max-width: 768px) {
+    .block-container {
+        padding-top: 1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .rc-page-title {
+        font-size: 20px;
+    }
+
+    .rc-metric-card {
+        min-height: 112px;
+        padding: 14px;
+    }
+
+    .rc-metric-value {
+        font-size: 22px;
+    }
+
+    .rc-status-banner {
+        padding: 12px;
+    }
 }

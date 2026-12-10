@@ -36,6 +36,7 @@ from src.ui.student_components import (
     render_report_limitations,
 )
 
+from src.ui.components import page_header
 from src.ui.report_downloads import (
     render_batch_downloads,
 )
@@ -43,18 +44,17 @@ from src.ui.report_downloads import (
 
 def render_teacher_dashboard() -> None:
 
-    st.title("Teacher Intelligence")
-
-    st.caption(
-        "Understand batch performance, identify "
-        "shared learning gaps and prioritize interventions."
+    page_header(
+        title="Teacher Intelligence",
+        description="Track-level student comparison, chapter miss-rate heatmaps, and faculty intervention priorities.",
     )
 
     signature = get_data_signature()
 
     service = get_batch_service(signature)
 
-    filters = render_teacher_filters(service)
+    with st.container(border=True):
+        filters = render_teacher_filters(service)
 
     with st.spinner(
         "Generating batch intelligence..."
@@ -67,21 +67,25 @@ def render_teacher_dashboard() -> None:
             filters["through_test_number"],
         )
 
-    st.divider()
-
     batch_label = (
         report.batch_id
         or "All batches"
     )
 
-    st.subheader(
-        f"{report.exam_track} — {batch_label}"
-    )
-
-    st.caption(
-        f"Through assessment "
-        f"{report.through_test_number} | "
-        f"{report.summary['students_count']} students"
+    st.markdown(
+        '<div class="rc-page-header" style="margin-top: 12px; margin-bottom: 12px;">'
+        '<div class="rc-page-header-main">'
+        f'<div class="rc-section-title" style="font-size: 18px;">{report.exam_track} — {batch_label}</div>'
+        f'<div class="rc-page-subtitle">{report.summary["students_count"]} students included in cohort view</div>'
+        "</div>"
+        '<div class="rc-context-pills">'
+        '<div class="rc-context-pill">'
+        '<div class="rc-context-pill-label">Scope</div>'
+        f'<div class="rc-context-pill-value">Through Assessment {report.through_test_number}</div>'
+        "</div>"
+        "</div>"
+        "</div>",
+        unsafe_allow_html=True,
     )
 
     tabs = st.tabs([

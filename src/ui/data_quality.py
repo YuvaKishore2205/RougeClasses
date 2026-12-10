@@ -37,21 +37,25 @@ def render_summary(report: dict) -> None:
             "Students",
             datasets["students"]["dataframe"]["rows"],
             "Synthetic student profiles",
+            "users",
         ),
         (
             "Test sessions",
             datasets["tests"]["dataframe"]["rows"],
             "Diagnostic assessments",
+            "clipboard",
         ),
         (
             "Attempt records",
             datasets["attempts"]["dataframe"]["rows"],
             "Question-level responses",
+            "layers",
         ),
         (
             "Analytics blockers",
             len(report["analytics_blockers"]),
             "Blocking validation issues",
+            "alert",
         ),
     ]
 
@@ -63,6 +67,7 @@ def render_summary(report: dict) -> None:
                 label=metric[0],
                 value=format_number(metric[1]),
                 description=metric[2],
+                icon=metric[3],
             )
 
 

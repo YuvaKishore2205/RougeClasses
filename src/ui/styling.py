@@ -9,6 +9,7 @@ ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 FONTS_DIR = ASSETS_DIR / "fonts"
 
 
+@st.cache_data(show_spinner=False)
 def build_font_css() -> str:
     """Convert local font files into browser-readable CSS."""
 
@@ -48,9 +49,10 @@ def build_font_css() -> str:
 
 
 @st.cache_data(show_spinner=False)
-def get_styles() -> str:
+def get_styles(css_mtime: float = 0.0) -> str:
     """Combine local fonts and the application stylesheet."""
 
+    del css_mtime  # Cache key invalidates automatically when styles.css is modified.
     css_path = ASSETS_DIR / "styles.css"
 
     stylesheet = css_path.read_text(encoding="utf-8") if css_path.exists() else ""
@@ -61,7 +63,10 @@ def get_styles() -> str:
 def apply_styles() -> None:
     """Apply the RougeClasses visual identity."""
 
+    css_path = ASSETS_DIR / "styles.css"
+    css_mtime = css_path.stat().st_mtime if css_path.exists() else 0.0
+
     st.markdown(
-        f"<style>{get_styles()}</style>",
+        f"<style>{get_styles(css_mtime)}</style>",
         unsafe_allow_html=True,
     )

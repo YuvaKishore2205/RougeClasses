@@ -2,6 +2,12 @@
 
 import streamlit as st
 
+from src.ui.components import (
+    card_header,
+    metric_card,
+    section_header,
+)
+
 from src.ui.student_charts import (
     assessment_trend_chart,
 )
@@ -17,92 +23,105 @@ def render_teacher_overview(report) -> None:
 
     summary = report.summary
 
-    st.subheader("Batch performance")
-
-    columns = st.columns(4)
-
-    columns[0].metric(
-        "Students",
-        summary["students_count"],
-    )
-
-    columns[1].metric(
-        "Assessments",
-        summary["tests_count"],
-    )
-
-    columns[2].metric(
-        "Question records",
-        format_number(
-            summary["total_questions"]
-        ),
-    )
-
-    columns[3].metric(
-        "Batch accuracy",
-        format_percentage(
-            summary["accuracy"]
-        ),
+    section_header(
+        "Batch performance",
+        "Aggregate metrics across the selected exam track and assessment cutoff.",
     )
 
     columns = st.columns(4)
 
-    columns[0].metric(
-        "Total score",
-        format_score(
-            summary["score"],
-            summary["max_score"],
-        ),
-    )
+    with columns[0]:
+        metric_card(
+            label="Students",
+            value=str(summary["students_count"]),
+            icon="users",
+        )
 
-    columns[1].metric(
-        "Miss rate",
-        format_percentage(
-            summary["miss_rate"]
-        ),
-    )
+    with columns[1]:
+        metric_card(
+            label="Assessments",
+            value=str(summary["tests_count"]),
+            icon="clipboard",
+        )
 
-    columns[2].metric(
-        "Mean student accuracy",
-        format_percentage(
-            summary["mean_student_accuracy"]
-        ),
-    )
+    with columns[2]:
+        metric_card(
+            label="Question Records",
+            value=format_number(summary["total_questions"]),
+            icon="layers",
+        )
 
-    columns[3].metric(
-        "Faculty review",
-        summary["faculty_review_students"],
-    )
+    with columns[3]:
+        metric_card(
+            label="Batch Accuracy",
+            value=format_percentage(summary["accuracy"]),
+            icon="target",
+        )
 
-    st.subheader("Batch assessment trends")
+    st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
 
-    st.plotly_chart(
-        assessment_trend_chart(
-            report.assessment_history
-        ),
-        use_container_width=True,
-        key="teacher_assessment_trends",
-    )
+    columns = st.columns(4)
 
-    st.caption(
-        "Each assessment point aggregates the "
-        "available students at that test number."
-    )
+    with columns[0]:
+        metric_card(
+            label="Total Score",
+            value=format_score(summary["score"], summary["max_score"]),
+            icon="activity",
+        )
 
-    st.subheader("Assessment history")
+    with columns[1]:
+        metric_card(
+            label="Miss Rate",
+            value=format_percentage(summary["miss_rate"]),
+            icon="alert",
+        )
 
-    st.dataframe(
-        report.assessment_history[
-            [
-                "test_number",
-                "students_count",
-                "total_questions",
-                "score_percentage",
-                "accuracy",
-                "attempt_rate",
-                "miss_rate",
-            ]
-        ],
-        hide_index=True,
-        use_container_width=True,
-    )
+    with columns[2]:
+        metric_card(
+            label="Mean Student Accuracy",
+            value=format_percentage(summary["mean_student_accuracy"]),
+            icon="check",
+        )
+
+    with columns[3]:
+        metric_card(
+            label="Faculty Review",
+            value=str(summary["faculty_review_students"]),
+            description="Students flagged for attention",
+            icon="users",
+        )
+
+    st.markdown("<div style='height: 16px;'></div>", unsafe_allow_html=True)
+
+    with st.container(border=True):
+        card_header(
+            "Batch assessment trends",
+            meta="Aggregated across available students per test",
+        )
+
+        st.plotly_chart(
+            assessment_trend_chart(
+                report.assessment_history
+            ),
+            use_container_width=True,
+            key="teacher_assessment_trends",
+        )
+
+    with st.container(border=True):
+        card_header("Assessment history", meta="Test-wise summary")
+
+        st.dataframe(
+            report.assessment_history[
+                [
+                    "test_number",
+                    "students_count",
+                    "total_questions",
+                    "score_percentage",
+                    "accuracy",
+                    "attempt_rate",
+                    "miss_rate",
+                ]
+            ],
+            hide_index=True,
+            use_container_width=True,
+        )

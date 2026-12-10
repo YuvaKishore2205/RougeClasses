@@ -5,7 +5,7 @@ import streamlit as st
 
 def render_student_filters(service) -> dict | None:
 
-    columns = st.columns([1, 1.5, 2, 1.5])
+    columns = st.columns([1.1, 1.4, 2.2, 1.6])
 
     with columns[0]:
 
@@ -75,7 +75,7 @@ def render_student_filters(service) -> dict | None:
     with columns[3]:
 
         cutoff = st.selectbox(
-            "Through assessment",
+            "Assessment",
             options=test_numbers,
             index=len(test_numbers) - 1,
             format_func=lambda value: f"Assessment {value}",

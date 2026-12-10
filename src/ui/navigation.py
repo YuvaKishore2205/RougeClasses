@@ -19,18 +19,16 @@ def render_navigation() -> str:
     with st.sidebar:
 
         st.markdown(
-            """
-            <div class="brand-container">
-                <div class="brand-name">RougeClasses</div>
-                <div class="brand-subtitle">INTELLIGENCE</div>
-            </div>
-            """,
+            '<div class="brand-container">'
+            '<div class="brand-mark">RC</div>'
+            "<div>"
+            '<div class="brand-name">RougeClasses</div>'
+            '<div class="brand-subtitle">Intelligence</div>'
+            "</div>"
+            "</div>"
+            '<div class="rc-nav-section-label">Workspace</div>',
             unsafe_allow_html=True,
         )
-
-        st.markdown("---")
-
-        st.caption("WORKSPACE")
 
         selected_page = st.radio(
             "Navigation",
@@ -39,18 +37,15 @@ def render_navigation() -> str:
             label_visibility="collapsed",
         )
 
-        st.markdown("---")
-
-        st.caption("DATA ENVIRONMENT")
-
-        st.markdown("Synthetic assessment dataset")
-
-        st.caption(
-            "Educational diagnostic prototype"
+        st.markdown(
+            '<div class="rc-sidebar-footer">'
+            '<div class="rc-sidebar-footer-title">Synthetic Prototype</div>'
+            '<div class="rc-sidebar-footer-meta">'
+            "JEE &amp; NEET Diagnostic Engine<br/>"
+            f"Version {APP_VERSION}"
+            "</div>"
+            "</div>",
+            unsafe_allow_html=True,
         )
-
-        st.markdown("---")
-
-        st.caption(f"Version {APP_VERSION}")
 
     return selected_page

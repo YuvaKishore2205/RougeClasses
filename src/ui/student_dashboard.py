@@ -46,6 +46,11 @@ from src.ui.formatters import (
     format_score,
 )
 
+from src.ui.components import (
+    metric_card,
+    page_header,
+)
+
 from src.ui.report_downloads import (
     render_student_downloads,
 )
@@ -53,18 +58,17 @@ from src.ui.report_downloads import (
 
 def render_student_dashboard() -> None:
 
-    st.title("Student Intelligence")
-
-    st.caption(
-        "Understand performance. Identify gaps. "
-        "Plan improvement."
+    page_header(
+        title="Student Intelligence",
+        description="Individual performance trends, Error DNA diagnostics, Time-Confidence patterns, and study priorities.",
     )
 
     signature = get_data_signature()
 
     service = get_student_service(signature)
 
-    filters = render_student_filters(service)
+    with st.container(border=True):
+        filters = render_student_filters(service)
 
     if filters is None:
         return
@@ -82,16 +86,22 @@ def render_student_dashboard() -> None:
 
     profile = report.performance.profile
 
-    st.divider()
+    st.markdown("<div style='height: 8px;'></div>", unsafe_allow_html=True)
 
-    st.subheader(profile.student_name)
-
-    st.caption(
-        f"{profile.student_id} | "
-        f"{profile.exam_track} | "
-        f"{profile.batch_id} | "
-        f"Through assessment "
-        f"{report.through_test_number}"
+    st.markdown(
+        '<div class="rc-page-header" style="margin-bottom: 14px;">'
+        '<div class="rc-page-header-main">'
+        f'<div class="rc-section-title" style="font-size: 18px;">{profile.student_name}</div>'
+        f'<div class="rc-page-subtitle">{profile.student_id} · {profile.exam_track} · {profile.batch_id}</div>'
+        "</div>"
+        '<div class="rc-context-pills">'
+        '<div class="rc-context-pill">'
+        '<div class="rc-context-pill-label">Scope</div>'
+        f'<div class="rc-context-pill-value">Through Assessment {report.through_test_number}</div>'
+        "</div>"
+        "</div>"
+        "</div>",
+        unsafe_allow_html=True,
     )
 
     latest = report.performance.latest_performance
@@ -102,30 +112,39 @@ def render_student_dashboard() -> None:
 
     columns = st.columns(4)
 
-    columns[0].metric(
-        "Readiness index",
-        format_number(readiness, 1),
-    )
+    with columns[0]:
+        metric_card(
+            label="Readiness Index",
+            value=format_number(readiness, 1),
+            description="Prototype heuristic (0–100)",
+            icon="target",
+        )
 
-    columns[1].metric(
-        "Latest score",
-        format_score(
-            latest.score,
-            latest.max_score,
-        ),
-    )
+    with columns[1]:
+        metric_card(
+            label="Latest Score",
+            value=format_score(latest.score, latest.max_score),
+            description=f"Assessment {report.through_test_number}",
+            icon="clipboard",
+        )
 
-    columns[2].metric(
-        "Latest accuracy",
-        format_percentage(latest.accuracy),
-    )
+    with columns[2]:
+        metric_card(
+            label="Latest Accuracy",
+            value=format_percentage(latest.accuracy),
+            description="Attempted questions only",
+            icon="check",
+        )
 
-    columns[3].metric(
-        "Learning priorities",
-        len(report.learning_priorities),
-    )
+    with columns[3]:
+        metric_card(
+            label="Learning Priorities",
+            value=str(len(report.learning_priorities)),
+            description="Evidence-backed focus areas",
+            icon="alert",
+        )
 
-    st.divider()
+    st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
 
     tabs = st.tabs([
         "Performance",

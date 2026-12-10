@@ -2,6 +2,8 @@
 
 import streamlit as st
 
+from src.ui.components import card_header
+
 from src.ui.formatters import (
     format_number,
     format_percentage,
@@ -60,19 +62,25 @@ def render_student_time_confidence(report) -> None:
 
         with left:
 
-            st.plotly_chart(
-                time_confidence_matrix(distribution),
-                use_container_width=True,
-                key="student_timing_matrix",
-            )
+            with st.container(border=True):
+                card_header("Time-Confidence quadrant")
+
+                st.plotly_chart(
+                    time_confidence_matrix(distribution),
+                    use_container_width=True,
+                    key="student_timing_matrix",
+                )
 
         with right:
 
-            st.plotly_chart(
-                timing_distribution_chart(distribution),
-                use_container_width=True,
-                key="student_timing_distribution",
-            )
+            with st.container(border=True):
+                card_header("Quadrant distribution")
+
+                st.plotly_chart(
+                    timing_distribution_chart(distribution),
+                    use_container_width=True,
+                    key="student_timing_distribution",
+                )
 
     st.caption(
         f"Fast threshold: {analysis['fast_threshold']:.2f} "

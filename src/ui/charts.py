@@ -24,26 +24,31 @@ def apply_chart_theme(
             "color": COLORS["graphite"],
         },
         margin={
-            "l": 25,
-            "r": 25,
-            "t": 30,
-            "b": 25,
+            "l": 20,
+            "r": 16,
+            "t": 24,
+            "b": 24,
         },
         hoverlabel={
             "bgcolor": COLORS["graphite"],
             "font_color": "#FFFFFF",
+            "font_family": FONTS["primary"],
         },
         legend_title_text="",
     )
 
     figure.update_xaxes(
-        gridcolor=COLORS["border"],
+        gridcolor=COLORS["gridline"],
+        linecolor=COLORS["border"],
         zeroline=False,
+        tickfont={"size": 11, "color": COLORS["text_secondary"]},
     )
 
     figure.update_yaxes(
-        gridcolor=COLORS["border"],
+        gridcolor=COLORS["gridline"],
+        linecolor=COLORS["border"],
         zeroline=False,
+        tickfont={"size": 11, "color": COLORS["text_secondary"]},
     )
 
     return figure

@@ -3,24 +3,26 @@
 import streamlit as st
 
 from src.config import DOCS_DIR
+from src.ui.components import page_header, status_banner
 
 
 def render_methodology() -> None:
 
-    st.title("Methodology")
-
-    st.caption(
-        "Understand how intelligence reports are generated."
+    page_header(
+        title="Methodology",
+        description="Deterministic rules, heuristic indicators, and analytical boundaries used across reports.",
+        context_items=[("Reference", "INTELLIGENCE_METHODOLOGY.md")],
     )
 
     path = DOCS_DIR / "INTELLIGENCE_METHODOLOGY.md"
 
     if not path.is_file():
-
-        st.warning("Methodology document is unavailable.")
-
+        status_banner(
+            title="Methodology document unavailable",
+            description="Expected documentation file was not found in docs/.",
+            status="warning",
+        )
         return
 
-    st.markdown(
-        path.read_text(encoding="utf-8")
-    )
+    with st.container(border=True):
+        st.markdown(path.read_text(encoding="utf-8"))

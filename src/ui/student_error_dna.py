@@ -4,6 +4,8 @@ import json
 
 import streamlit as st
 
+from src.ui.components import card_header
+
 from src.ui.formatters import (
     format_number,
     format_percentage,
@@ -67,25 +69,27 @@ def render_student_error_dna(report) -> None:
 
     with left:
 
-        st.markdown("**Error hypothesis distribution**")
+        with st.container(border=True):
+            card_header("Error hypothesis distribution")
 
-        st.plotly_chart(
-            error_distribution_chart(
-                analysis["distribution"]
-            ),
-            use_container_width=True,
-            key="error_dna_distribution",
-        )
+            st.plotly_chart(
+                error_distribution_chart(
+                    analysis["distribution"]
+                ),
+                use_container_width=True,
+                key="error_dna_distribution",
+            )
 
     with right:
 
-        st.markdown("**Evidence strength**")
+        with st.container(border=True):
+            card_header("Evidence strength")
 
-        st.plotly_chart(
-            error_confidence_chart(summary),
-            use_container_width=True,
-            key="error_dna_confidence",
-        )
+            st.plotly_chart(
+                error_confidence_chart(summary),
+                use_container_width=True,
+                key="error_dna_confidence",
+            )
 
     st.info(
         "Evidence strength is a heuristic score, "

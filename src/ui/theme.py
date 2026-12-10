@@ -1,6 +1,6 @@
 """Centralized visual identity for RougeClasses."""
 
-# Brand colors
+# Brand colors (preserved)
 COLORS = {
     "graphite": "#252B32",
     "deep_teal": "#23645D",
@@ -11,16 +11,23 @@ COLORS = {
     "surface": "#FFFFFF",
     "border": "#DFE3DE",
     "text_secondary": "#626B73",
+    # Supporting neutral and semantic tints
+    "surface_subtle": "#F2F5F3",
+    "gridline": "#ECEFEA",
+    "primary_tint": "#EBF3F1",
+    "success_tint": "#EEF5F0",
+    "warning_tint": "#FDF6EA",
+    "error_tint": "#FAEDED",
 }
 
-# Typography
+# Typography (preserved)
 FONTS = {
     "primary": "IBM Plex Sans",
     "numeric": "IBM Plex Mono",
     "fallback": "Arial, sans-serif",
 }
 
-# Spacing system (pixels)
+# Spacing system (4px / 8px scale)
 SPACING = {
     "xs": 4,
     "sm": 8,
@@ -32,7 +39,8 @@ SPACING = {
 # Border radius (pixels)
 RADIUS = {
     "small": 4,
-    "medium": 6,
+    "medium": 8,
+    "large": 12,
 }
 
 # Semantic status colors
