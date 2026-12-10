@@ -17,6 +17,10 @@ from src.intelligence.time_confidence import (
     classify_time_confidence,
 )
 
+from src.intelligence.performance_models import (
+    PerformanceError,
+)
+
 REQUIRED_EVIDENCE_COLUMNS = (
     "attempt_uid",
     "student_id",
@@ -422,15 +426,46 @@ def extract_error_evidence(
 
     working = dataframe.copy(deep=True)
 
+    # Validate record identity before feature generation.
+
+    if not working.columns.is_unique:
+
+        raise EvidenceValidationError(
+            "Duplicate column names."
+        )
+
+    if "attempt_uid" not in working.columns:
+
+        raise EvidenceValidationError(
+            "Missing internal attempt identifiers."
+        )
+
+    if (
+        working["attempt_uid"].isna().any()
+        or working["attempt_uid"].duplicated().any()
+    ):
+
+        raise EvidenceValidationError(
+            "Invalid attempt identity."
+        )
+
     # --------------------------------------------------
     # Stage 2: Generate timing availability
     # --------------------------------------------------
 
     if "timing_available" not in working.columns:
 
-        classified = classify_time_confidence(
-            working
-        )
+        try:
+
+            classified = classify_time_confidence(
+                working
+            )
+
+        except PerformanceError as exc:
+
+            raise EvidenceValidationError(
+                f"Invalid evidence input: {exc}"
+            ) from exc
 
         working["timing_available"] = (
             classified["timing_available"]
