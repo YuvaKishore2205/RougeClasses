@@ -79,3 +79,8 @@ docs/TESTING_REPORT.md
 
 # Generated preprocessing documentation
 docs/PREPROCESSING_REPORT.md
+
+# Generated Error DNA reports and outputs
+docs/ERROR_DNA_SENSITIVITY_REPORT.md
+docs/ERROR_DNA_VERIFICATION_REPORT.md
+sample_outputs/error_sensitivity/

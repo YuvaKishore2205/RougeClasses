@@ -339,3 +339,51 @@ not direct measurements of confidence.
 
 Performance classifications are configurable
 heuristics and do not establish confirmed error causes.
+
+
+## Error DNA Intelligence Engine
+
+The Error DNA engine generates explainable,
+evidence-supported error hypotheses from historical
+performance, response timing, difficulty and
+assessment position.
+
+Supported hypotheses:
+
+- Conceptual gap
+- Procedural slip
+- Time pressure
+- Careless or misread
+
+Weak or conflicting evidence is classified as
+insufficient evidence.
+
+Trick-pattern blindness and missing prerequisites
+require additional data and are not automatically
+assigned.
+
+### Run Error DNA Analysis
+
+```bash
+python -m scripts.inspect_error_dna
+python -m scripts.inspect_error_analytics
+python -m scripts.inspect_student_error_report
+```
+
+### Run Sensitivity Analysis
+
+```bash
+python -m scripts.analyze_error_sensitivity
+```
+
+### Verify Error DNA
+
+```bash
+python -m scripts.verify_error_dna
+```
+
+See `docs/ERROR_DNA_METHODOLOGY.md` for analytical
+rules, confidence interpretation and limitations.
+
+Error DNA confidence scores are heuristic evidence
+scores, not calibrated probabilities.
