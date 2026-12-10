@@ -206,6 +206,9 @@ def generate_student_recommendations(
     dataframe: pd.DataFrame,
     student_id: str,
     through_test_number: int | None = None,
+    *,
+    priorities: pd.DataFrame | None = None,
+    classified_attempts: pd.DataFrame | None = None,
 ) -> dict:
 
     attempts = get_student_attempts(
@@ -214,25 +217,41 @@ def generate_student_recommendations(
         through_test_number,
     )
 
-    priority_result = student_learning_priorities(
-        attempts,
-        student_id,
-    )
+    if priorities is None:
 
-    priorities = priority_result["priorities"]
+        priority_result = student_learning_priorities(
+            attempts,
+            student_id,
+        )
+
+        priorities = priority_result["priorities"]
 
     recommendations = []
 
     if not priorities.empty:
 
-        classified = ErrorDNAEngine().classify(attempts)
+        if classified_attempts is None:
+
+            classified_attempts = (
+                ErrorDNAEngine().classify(attempts)
+            )
+
+        if (
+            set(classified_attempts["attempt_uid"])
+            != set(attempts["attempt_uid"])
+            or classified_attempts["attempt_uid"]
+            .duplicated().any()
+        ):
+            raise ValueError(
+                "Classified attempts do not match report scope."
+            )
 
         for priority in priorities.itertuples(index=False):
 
             recommendations.append(
                 build_recommendation(
                     priority,
-                    classified,
+                    classified_attempts,
                 )
             )
 
