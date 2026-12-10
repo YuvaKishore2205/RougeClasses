@@ -1,408 +1,387 @@
-
 # RougeClasses Intelligence
 
-An explainable Student Performance Intelligence Engine
-for synthetic JEE and NEET coaching assessment data.
+### Explainable Student Performance Intelligence Engine
 
-## Project Objective
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red)
+![Pandas](https://img.shields.io/badge/Pandas-Analytics-purple)
+![Testing](https://img.shields.io/badge/Testing-Pytest-green)
+![Version](https://img.shields.io/badge/Version-0.9.0-teal)
 
-Transform question-level assessment responses into
-transparent academic insights for students and teachers.
+RougeClasses Intelligence is an explainable educational analytics platform that transforms question-level assessment data into actionable student and teacher insights.
 
-## Planned Features
+Developed as a technical assessment prototype for the RougeClasses AI/ML Intern role at RougeCodes Technology & Digital Product Engineering Pvt. Ltd.
 
-- Dataset validation and preprocessing
-- Student performance analytics
-- Subject, chapter and topic analysis
-- Time-confidence classification
-- Explainable Error DNA analysis
-- Student readiness assessment
-- Personalized study recommendations
-- Teacher and batch intelligence
-- Interactive analytical dashboards
+## Problem Statement
+
+Traditional assessment systems primarily display marks, accuracy and rankings. These metrics alone do not explain why students struggle or what they should study next.
+
+RougeClasses Intelligence addresses this problem by combining academic performance analytics, historical evidence, behavioral timing patterns and transparent recommendation rules.
+
+## Key Features
+
+### Student Intelligence
+
+- Overall and assessment-level performance analytics.
+- Subject, chapter, topic and difficulty breakdowns.
+- Academic strengths and learning gaps.
+- Historical performance trends.
+- Explainable Error DNA hypotheses.
+- Time-Confidence Matrix.
+- Weighted readiness index.
+- Top three evidence-backed learning priorities.
+- Personalized learning recommendations.
+- Adaptive 48-hour study plan.
+- Downloadable intelligence reports.
+
+### Teacher Intelligence
+
+- Batch-level performance analytics.
+- Same-track student comparisons.
+- Chapter accuracy and miss-rate heatmaps.
+- Batch Error DNA distributions.
+- Timing and correctness patterns.
+- Evidence-backed reteaching priorities.
+- Faculty attention flags.
+- Downloadable teacher reports.
+
+### Data Quality and Explainability
+
+- Schema and semantic validation.
+- Duplicate identifier detection.
+- Referential integrity verification.
+- Safe data enrichment.
+- Historical data leakage prevention.
+- Explicit insufficient-evidence handling.
+- Documented assumptions and limitations.
+
+## Dataset
+
+The supplied dataset is fully synthetic.
+
+| Dataset characteristic | Count |
+|---|---:|
+| Students | 50 |
+| JEE students | 25 |
+| NEET students | 25 |
+| Batches | 4 |
+| Assessment sessions | 250 |
+| Question metadata records | 360 |
+| Question-level attempts | 22,500 |
+
+The dataset is not real student data and does not represent an official JEE or NEET examination format.
+
+The original supplied datasets are excluded from public version control.
+
+## System Architecture
+
+```text
+Raw CSV Datasets
+       |
+       v
+Data Validation and Quality Reporting
+       |
+       v
+Normalization and Feature Engineering
+       |
+       v
+Enriched Intelligence Dataset
+       |
+       v
++-----------------------------------+
+| Performance and Trend Analytics   |
+| Error DNA Engine                  |
+| Time-Confidence Engine            |
+| Readiness Engine                  |
+| Learning Priority Engine          |
+| Recommendation Engine             |
+| Study Planning Engine             |
++-----------------------------------+
+       |
+       v
+Student and Batch Intelligence Services
+       |
+       v
+Streamlit Dashboards and Report Exports
+```
 
 ## Technology Stack
 
-- Python 3.12
-- Pandas
-- NumPy
-- SciPy
-- Streamlit
-- Plotly
-- Pytest
+| Layer | Technology |
+|---|---|
+| Programming language | Python |
+| Data processing | Pandas, NumPy |
+| Statistical utilities | SciPy |
+| Exploratory analysis | Jupyter, Matplotlib, Seaborn |
+| Application interface | Streamlit |
+| Interactive visualization | Plotly |
+| Data persistence | CSV and JSON |
+| Testing | Pytest |
+| Code quality | Ruff |
+| Version control | Git |
 
-## Design System
+The intelligence engine uses deterministic statistical calculations and configurable evidence-based heuristics.
 
-- Graphite: #252B32
-- Deep Teal: #23645D
-- Warm White: #F7F7F2
-- Sage Green: #548568
-- Ochre: #BD8B36
-- Muted Red: #B54C4C
-- Typography: IBM Plex Sans
-- Numerical Typography: IBM Plex Mono
+No trained ML model, external LLM inference service or paid API is required at runtime.
 
 ## Installation
 
-Create a virtual environment:
+### Prerequisites
 
-    py -3.12 -m venv .venv
+- Python 3.12
+- Git
+- Supplied assessment datasets
+
+### 1. Obtain the repository
+
+Clone the authorized repository or extract the submitted project archive.
+
+Open a terminal in the RougeClasses project directory.
+
+### 2. Create a virtual environment
+
+```powershell
+python -m venv .venv
+```
 
 Activate the environment on Windows:
 
-    .\.venv\Scripts\Activate.ps1
-
-Install dependencies:
-
-    python -m pip install -r requirements.txt
-
-## Dataset Setup
-
-Place the supplied CSV files inside data/raw/:
-
-- students.csv
-- tests.csv
-- questions.csv
-- attempts.csv
-
-The original assessment dataset is excluded from
-version control.
-
-## Run the Application
-
-    python -m streamlit run app.py
-
-## Current Development Status
-
-Phase 1: Environment setup and application smoke test.
-
-The core analytical and diagnostic functionality
-is not implemented yet.
-
-## Data Disclaimer
-
-This project uses synthetic assessment data.
-It does not represent an official JEE or NEET
-examination format.
-
-Diagnostic classifications will be presented as
-evidence-backed hypotheses rather than confirmed
-student misconceptions.
-
-## Development Assistance
-
-AI-assisted guidance is used for learning, planning,
-implementation support and debugging.
-
-The final documentation will record the actual tools,
-libraries, methods and assistance used.
-
-## Development Status
-
-### Phase 1 — Project Foundation
-
-- Python virtual environment and dependency management
-- Modular project structure
-- Git version control
-- RougeClasses academic analytics design system
-- Initial Streamlit application
-
-### Phase 2 — Data Foundation
-
-- Centralized configuration and dataset schemas
-- Reusable CSV data loading
-- Structural and semantic validation
-- Identifier and relationship integrity checks
-- Exploratory data analysis
-- SHA-256 dataset fingerprinting
-- Structured JSON and Markdown validation reports
-- Automated unit, regression and integration tests
-- Interactive Data Quality dashboard
-- Analytical eligibility safeguards
-
-### Known Source-Data Limitations
-
-The supplied synthetic dataset contains non-unique original question and attempt identifiers.
-
-The pipeline preserves valid assessment records and uses a validated composite attempt key. Direct question-ID joins are prohibited.
-
-Supported analytical operations are explicitly separated from unsupported diagnostic claims.
-
-### Running Data Validation
-
 ```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+On Linux or macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure the dataset
+
+Place the original supplied CSV files in the following directory:
+
+```text
+data/raw/
+├── students.csv
+├── tests.csv
+├── questions.csv
+└── attempts.csv
+```
+
+### 5. Validate and preprocess the data
+
+```bash
 python -m scripts.generate_quality_report
+python -m scripts.prepare_data
+python -m scripts.verify_preprocessing
 ```
 
-### Running Automated Tests
+The source dataset contains identifier defects. These are reported explicitly, and the supported analytical pipeline proceeds with documented limitations.
 
-```powershell
-python -m pytest -v
-```
+### 6. Launch the application
 
-### Running the Application
-
-```powershell
+```bash
 python -m streamlit run app.py
 ```
 
-Navigate to the Data Quality workspace to inspect validation results, regenerate reports and review analytical eligibility.
+Open the local application at:
 
-## Data Preparation
+http://localhost:8501
 
-Generate the intelligence-ready assessment dataset:
+## Application Pages
 
-    python -m scripts.generate_quality_report
-    python -m scripts.prepare_data
+| Page | Purpose |
+|---|---|
+| Overview | Dataset and platform summary |
+| Student Intelligence | Individual performance and personalized learning insights |
+| Teacher Intelligence | Batch analytics and faculty decision support |
+| Data Quality | Validation findings and source limitations |
+| Methodology | Explanation of analytical approaches |
 
-The preprocessing pipeline performs:
+## Analytical Methodology
 
-- Source data validation
-- Datatype normalization
-- Composite attempt identity generation
-- Safe contextual enrichment
-- Response and scoring feature engineering
-- Difficulty-adjusted timing analysis
-- Assessment position analysis
-- Leakage-safe historical performance analysis
-- Final dataset integrity validation
+### Error DNA
 
-The supplied dataset produces 22,500 records
-with 54 columns, including 35 engineered features.
+The Error DNA engine evaluates possible error causes using historical performance, timing, question difficulty and assessment position.
 
-Generated files:
+Supported hypotheses include conceptual gaps, procedural slips, time pressure and careless or misread responses.
 
-- data/processed/enriched_attempts.csv
-- data/processed/preprocessing_report.json
+Unsupported or ambiguous cases are classified as insufficient evidence.
 
-Processed datasets are excluded from version control.
-Raw data fingerprints and processed file checksums
-are used to detect stale or modified datasets.
+Trick or pattern blindness and missing prerequisites require additional evidence.
 
+### Time-Confidence Matrix
 
-## Phase 3 — Data Preprocessing
+Attempted questions are classified into four observable timing and correctness categories:
 
-Status: Completed after successful verification.
+- Fast and correct.
+- Slow and correct.
+- Fast and incorrect.
+- Slow and incorrect.
 
-### Implemented Features
+Skipped questions and unavailable timing evidence are reported separately.
 
-- Safe datatype normalization
-- Composite attempt identifiers
-- Student and assessment enrichment
-- Response and scoring features
-- Difficulty-adjusted timing features
-- Assessment position features
-- Leakage-safe historical performance features
-- Processed dataset persistence
-- Dataset fingerprint verification
-- Feature contract validation
+### Readiness Index
 
-### Generate Processed Data
+The readiness index combines four configurable components:
 
-    python -m scripts.prepare_data
+| Component | Weight |
+|---|---:|
+| Score achievement | 45% |
+| Accuracy | 30% |
+| Attempt coverage | 15% |
+| Timing efficiency | 10% |
 
-### Verify Preprocessing
+Readiness is an internal heuristic and not an official examination rank or qualification prediction.
 
-    python -m scripts.verify_preprocessing
+### Learning Priorities
 
-### Run Automated Tests
+Topic priorities combine miss rate, marks lost and recurring poor performance.
 
-    python -m pytest -v
+The engine selects up to three eligible priorities and generates recommendations with supporting evidence.
 
-### Dataset Summary
+### Study Planning
 
-- Assessment records: 22,500
-- Original columns: 19
-- Engineered features: 35
-- Total columns: 54
-- Students: 50
-- Assessment sessions: 250
+The study planner distributes available learning time across selected priorities over a 48-hour period.
 
-### Analytical Limitations
+It includes revision, guided practice, independent practice and reassessment.
 
-The supplied dataset contains duplicate original
-question and attempt identifiers.
-
-The preprocessing pipeline preserves the original
-identifiers and generates unique internal attempt
-identifiers using validated composite keys.
-
-Historical features exclude current and future
-assessment outcomes.
-
-Timing classifications and historical evidence
-thresholds are transparent heuristics, not
-confirmed learning or psychological diagnoses.
-
-## Performance Intelligence Engine
-
-The performance engine calculates:
-
-- Assessment scores and maximum scores
-- Correct, incorrect and skipped responses
-- Accuracy, attempt rate and miss rate
-- Marks lost and normalized score percentages
-- Response timing statistics
-- Student and assessment performance
-- Subject, chapter, topic and difficulty analytics
-- Minimum analytical evidence indicators
-- Historical assessment cutoffs
-
-Run performance inspection:
-
-    python -m scripts.inspect_performance
-
-Run academic analytics inspection:
-
-    python -m scripts.inspect_academic_analytics
-
-Undefined accuracy is preserved when no questions
-are attempted.
-
-Academic percentages are calculated from aggregated
-response counts rather than averaging percentages.
-
-Evidence thresholds are configurable heuristics
-and do not represent validated learning diagnoses.
-
-### Assessment Trend Intelligence
-
-- Assessment-wise performance history
-- First-to-latest performance changes
-- Linear regression slope
-- Recent performance comparison
-- Performance variability
-- Subject-level trends
-- Historical assessment cutoffs
-
-Run:
-
-    python -m scripts.inspect_trends
-
-### Academic Strength and Weakness Intelligence
-
-- Evidence-backed academic classification
-- Configurable performance thresholds
-- Strength identification
-- Potential learning-gap identification
-- Marks-loss-based remediation priorities
-- Insufficient-evidence handling
-- Transparent diagnostic explanations
-
-Run:
-
-    python -m scripts.inspect_strength_weakness
-
-Trend classifications and diagnostic thresholds
-are descriptive heuristics rather than validated
-predictions or confirmed learning diagnoses.
-
-An undefined accuracy value is not treated as zero.
-
-### Time-Confidence Intelligence
-
-- Difficulty-adjusted response timing
-- Fast-correct and slow-correct classifications
-- Fast-incorrect and slow-incorrect classifications
-- Separate skipped and unavailable timing categories
-- Timing coverage and response efficiency
-- Subject, chapter, difficulty and assessment breakdowns
-
-Run:
-
-    python -m scripts.inspect_time_confidence
-
-### Student Performance Service
-
-The student service combines:
-
-- Student profile
-- Overall and latest assessment performance
-- Academic performance breakdowns
-- Assessment history and trends
-- Academic strengths and potential learning gaps
-- Time-Confidence analysis
-- Evidence indicators and limitations
-
-Run:
-
-    python -m scripts.inspect_student_service
-
-### Performance Engine Verification
-
-Verify all students:
-
-    python -m scripts.verify_performance_engine
-
-Timing and correctness are behavioural proxies,
-not direct measurements of confidence.
-
-Performance classifications are configurable
-heuristics and do not establish confirmed error causes.
-
-
-## Error DNA Intelligence Engine
-
-The Error DNA engine generates explainable,
-evidence-supported error hypotheses from historical
-performance, response timing, difficulty and
-assessment position.
-
-Supported hypotheses:
-
-- Conceptual gap
-- Procedural slip
-- Time pressure
-- Careless or misread
-
-Weak or conflicting evidence is classified as
-insufficient evidence.
-
-Trick-pattern blindness and missing prerequisites
-require additional data and are not automatically
-assigned.
-
-### Run Error DNA Analysis
+## Generate Sample Reports
 
 ```bash
-python -m scripts.inspect_error_dna
-python -m scripts.inspect_error_analytics
-python -m scripts.inspect_student_error_report
+python -m scripts.generate_sample_reports
 ```
 
-### Run Sensitivity Analysis
+Generated reports are stored in:
+
+```text
+sample_outputs/
+├── student_reports/
+│   ├── jee/
+│   └── neet/
+├── batch_reports/
+│   ├── jee-a/
+│   ├── jee-b/
+│   ├── neet-a/
+│   └── neet-b/
+└── manifest.json
+```
+
+Reports include Markdown, JSON and CSV outputs.
+
+## Testing
+
+Run the automated test suite:
 
 ```bash
-python -m scripts.analyze_error_sensitivity
+python -m pytest -v
 ```
 
-### Verify Error DNA
+Generate testing evidence:
 
 ```bash
-python -m scripts.verify_error_dna
+python -m pytest -v --junitxml=data/processed/pytest_results.xml
+python -m scripts.audit_test_suite
+python -m scripts.benchmark_engine
+python -m scripts.generate_final_testing_report
 ```
 
-See `docs/ERROR_DNA_METHODOLOGY.md` for analytical
-rules, confidence interpretation and limitations.
+The test suite covers:
 
-Error DNA confidence scores are heuristic evidence
-scores, not calibrated probabilities.
+- Data validation.
+- Feature engineering.
+- Analytical calculations.
+- Edge cases.
+- Historical data leakage.
+- Dataset regression.
+- Student and batch report integration.
+- Export serialization.
+- Streamlit application smoke tests.
 
-## Student Intelligence Engine
+Actual testing results and performance benchmarks are documented in docs/TESTING_REPORT.md.
 
-The intelligence layer provides:
+## Project Structure
 
-- Question-level performance analytics
-- Subject, chapter and topic diagnostics
-- Historical assessment trends
-- Difficulty-adjusted Time-Confidence Matrix
-- Explainable Error DNA hypotheses
-- Weighted student readiness scoring
-- Top three learning priorities
-- Evidence-backed recommendations
-- Personalized 48-hour study plans
+```text
+RougeClasses/
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── .streamlit/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── notebooks/
+├── src/
+│   ├── config.py
+│   ├── data/
+│   ├── features/
+│   ├── intelligence/
+│   ├── services/
+│   └── ui/
+├── scripts/
+├── tests/
+├── docs/
+└── sample_outputs/
+```
 
-### Generate intelligence reports
+## Documentation
 
-```powershell
-python -m scripts.inspect_intelligence_service
+- [Technical Approach](docs/TECHNICAL_APPROACH.md)
+- [Data Dictionary](docs/DATA_DICTIONARY.md)
+- [Error DNA Methodology](docs/ERROR_DNA_METHODOLOGY.md)
+- [Intelligence Methodology](docs/INTELLIGENCE_METHODOLOGY.md)
+- [Assumptions and Limitations](docs/ASSUMPTIONS_AND_LIMITATIONS.md)
+- [Testing Report](docs/TESTING_REPORT.md)
+- [User Guide](docs/USER_GUIDE.md)
+- [Requirements Traceability](docs/REQUIREMENTS_TRACEABILITY.md)
+
+## Limitations and Next Data Needed
+
+The supplied question and attempt identifiers are not sufficiently unique for direct question-level joins.
+
+The implementation preserves source records and uses a composite internal attempt identity.
+
+Error DNA categories are hypotheses rather than confirmed learning diagnoses. Timing patterns do not directly measure psychological confidence.
+
+Additional data required for improved intelligence includes:
+
+- Corrected unique identifiers.
+- Student solution steps.
+- Faculty-labelled error causes.
+- Question-pattern labels.
+- Prerequisite concept mappings.
+- Self-reported confidence.
+- Calibrated question difficulty.
+- Actual examination outcomes.
+- Intervention follow-up assessments.
+
+See the detailed assumptions and limitations documentation.
+
+## Development Assistance
+
+Open-source Python libraries are used for data processing, visualization, application development and testing.
+
+Generative AI assistance was used for development guidance, code drafting, debugging, test design and documentation.
+
+The runtime intelligence engine does not rely on generative AI inference.
+
+## Data Usage
+
+This repository is intended for authorized technical assessment evaluation.
+
+Supplied datasets and derived student-level outputs must not be publicly distributed without authorization.
+
+## Project Status
+
+Technical assessment prototype.
+
+Version: 0.9.0.
