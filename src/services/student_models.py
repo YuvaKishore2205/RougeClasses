@@ -68,6 +68,8 @@ class StudentPerformanceReport:
 
     limitations: tuple[str, ...]
 
+    error_dna: dict | None = None
+
     @staticmethod
     def current_timestamp() -> str:
 
@@ -110,4 +112,10 @@ class StudentPerformanceReport:
             "generated_at": self.generated_at,
 
             "limitations": list(self.limitations),
+
+            "error_dna_summary": (
+                self.error_dna["summary"]
+                if self.error_dna is not None
+                else None
+            ),
         }

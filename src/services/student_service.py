@@ -1,3 +1,4 @@
+
 """Unified student performance intelligence service."""
 
 import pandas as pd
@@ -38,6 +39,10 @@ from src.intelligence.time_confidence import (
     student_time_confidence_analysis,
 )
 
+from src.intelligence.error_analytics import (
+    student_error_dna_analysis,
+)
+
 from src.intelligence.performance_config import (
     DEFAULT_PERFORMANCE_CONFIG,
     PerformanceConfig,
@@ -56,6 +61,11 @@ from src.intelligence.diagnostic_config import (
 from src.intelligence.time_confidence_config import (
     DEFAULT_TIME_CONFIDENCE_CONFIG,
     TimeConfidenceConfig,
+)
+
+from src.intelligence.error_dna_config import (
+    DEFAULT_ERROR_DNA_CONFIG,
+    ErrorDNAConfig,
 )
 
 from src.services.student_models import (
@@ -92,8 +102,17 @@ REPORT_LIMITATIONS = (
     "Assessment trends describe observed performance "
     "and do not predict examination results.",
 
-    "Error causes, readiness and study recommendations "
-    "are not included in the Phase 4 report.",
+    "Error DNA categories are evidence-supported hypotheses, "
+    "not verified diagnoses.",
+
+    "Error DNA confidence scores are heuristic evidence scores, "
+    "not calibrated probabilities.",
+
+    "Trick blindness and missing prerequisites require "
+    "additional question annotations and mastery evidence.",
+
+    "Readiness and study recommendations will be introduced "
+    "in Phase 6.",
 )
 
 
@@ -113,6 +132,9 @@ class StudentPerformanceService:
         ),
         timing_config: TimeConfidenceConfig = (
             DEFAULT_TIME_CONFIDENCE_CONFIG
+        ),
+        error_dna_config: ErrorDNAConfig = (
+            DEFAULT_ERROR_DNA_CONFIG
         ),
     ):
 
@@ -155,6 +177,8 @@ class StudentPerformanceService:
         self.diagnostic_config = diagnostic_config
 
         self.timing_config = timing_config
+
+        self.error_dna_config = error_dna_config
 
         profiles = self._dataframe[
             list(PROFILE_COLUMNS)
@@ -255,6 +279,7 @@ class StudentPerformanceService:
             )
 
             results[level] = {
+
                 "diagnostics": diagnostics,
 
                 "strengths": select_strengths(
@@ -285,6 +310,10 @@ class StudentPerformanceService:
         through_test_number: int | None = None,
     ) -> StudentPerformanceReport:
 
+        # ----------------------------------------------
+        # Stage 1: Student profile and assessment scope
+        # ----------------------------------------------
+
         profile = self.get_student_profile(
             student_id
         )
@@ -299,6 +328,10 @@ class StudentPerformanceService:
             attempts["test_number"].max()
         )
 
+        # ----------------------------------------------
+        # Stage 2: Overall performance
+        # ----------------------------------------------
+
         overall = calculate_performance(
             attempts
         )
@@ -309,12 +342,20 @@ class StudentPerformanceService:
             cutoff,
         )
 
+        # ----------------------------------------------
+        # Stage 3: Academic breakdown
+        # ----------------------------------------------
+
         breakdown = student_academic_breakdown(
             attempts,
             student_id,
             cutoff,
             self.performance_config,
         )
+
+        # ----------------------------------------------
+        # Stage 4: Assessment trend analysis
+        # ----------------------------------------------
 
         trend_result = student_trend_analysis(
             attempts,
@@ -323,9 +364,17 @@ class StudentPerformanceService:
             self.trend_config,
         )
 
+        # ----------------------------------------------
+        # Stage 5: Academic diagnostics
+        # ----------------------------------------------
+
         diagnostics = self._build_diagnostics(
             breakdown
         )
+
+        # ----------------------------------------------
+        # Stage 6: Time-Confidence Intelligence
+        # ----------------------------------------------
 
         timing = student_time_confidence_analysis(
             attempts,
@@ -333,6 +382,35 @@ class StudentPerformanceService:
             cutoff,
             self.timing_config,
         )
+
+        # ----------------------------------------------
+        # Stage 7: Error DNA Intelligence
+        # ----------------------------------------------
+
+        error_dna = student_error_dna_analysis(
+            attempts,
+            student_id,
+            cutoff,
+            self.error_dna_config,
+        )
+
+        expected_errors = int(
+            attempts["is_incorrect"].sum()
+            + attempts["is_skipped"].sum()
+        )
+
+        if (
+            error_dna["summary"]["total_errors"]
+            != expected_errors
+        ):
+
+            raise PerformanceError(
+                "Error DNA record conservation failed."
+            )
+
+        # ----------------------------------------------
+        # Stage 8: Conservation validation
+        # ----------------------------------------------
 
         for grouped in breakdown.values():
 
@@ -355,7 +433,12 @@ class StudentPerformanceService:
                 "Timing distribution conservation failed."
             )
 
+        # ----------------------------------------------
+        # Stage 9: Construct unified student report
+        # ----------------------------------------------
+
         return StudentPerformanceReport(
+
             profile=profile,
 
             through_test_number=cutoff,
@@ -375,6 +458,8 @@ class StudentPerformanceService:
             diagnostics=diagnostics,
 
             time_confidence=timing,
+
+            error_dna=error_dna,
 
             generated_at=(
                 StudentPerformanceReport.current_timestamp()
