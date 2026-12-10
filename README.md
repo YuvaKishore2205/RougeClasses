@@ -233,3 +233,34 @@ assessment outcomes.
 Timing classifications and historical evidence
 thresholds are transparent heuristics, not
 confirmed learning or psychological diagnoses.
+
+## Performance Intelligence Engine
+
+The performance engine calculates:
+
+- Assessment scores and maximum scores
+- Correct, incorrect and skipped responses
+- Accuracy, attempt rate and miss rate
+- Marks lost and normalized score percentages
+- Response timing statistics
+- Student and assessment performance
+- Subject, chapter, topic and difficulty analytics
+- Minimum analytical evidence indicators
+- Historical assessment cutoffs
+
+Run performance inspection:
+
+    python -m scripts.inspect_performance
+
+Run academic analytics inspection:
+
+    python -m scripts.inspect_academic_analytics
+
+Undefined accuracy is preserved when no questions
+are attempted.
+
+Academic percentages are calculated from aggregated
+response counts rather than averaging percentages.
+
+Evidence thresholds are configurable heuristics
+and do not represent validated learning diagnoses.
